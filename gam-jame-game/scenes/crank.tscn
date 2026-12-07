@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c6wxcbrxqw8ck"]
+
+[ext_resource type="Script" uid="uid://dgt7bcubxihxx" path="res://scripts/Crank.cs" id="1_3swjn"]
+[ext_resource type="Texture2D" uid="uid://br5gly2ilnvgw" path="res://assets/crank.png" id="1_dcasg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
+radius = 257.03113
+
+[node name="Crank" type="Node2D" unique_id=1040421028]
+script = ExtResource("1_3swjn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=452750916]
+texture = ExtResource("1_dcasg")
+offset = Vector2(0, -20)
+
+[node name="GrabArea2D" type="Area2D" parent="." unique_id=1570917084]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea2D" unique_id=639860081]
+position = Vector2(0, -47)
+shape = SubResource("CircleShape2D_126ht")
+
+[connection signal="input_event" from="GrabArea2D" to="." method="OnGrabAreaInput"]
