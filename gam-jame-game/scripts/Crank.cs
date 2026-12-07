@@ -1,12 +1,17 @@
 using Godot;
 using System;
-using System.Reflection;
 
 public partial class Crank : Node2D
 {
 	private bool _isGrabbing;
 	private double _velocity;
 	private double _previousRotation;
+	private bool _isInArea;
+
+	public override void _Ready()
+	{
+		_previousRotation = Rotation;
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -19,7 +24,14 @@ public partial class Crank : Node2D
 		}
 		else
 		{
-			_isGrabbing = false;
+			if (_isGrabbing)
+			{
+				_isGrabbing = false;
+				if(_isInArea)
+					Input.SetDefaultCursorShape(Input.CursorShape.PointingHand);
+				else
+					Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
+			}
 		}
 
 		double angleDif = Mathf.AngleDifference(_previousRotation, Rotation);
@@ -33,12 +45,17 @@ public partial class Crank : Node2D
 
 	private void MouseAreaEntered()
 	{
+		_isInArea = true;
 		Input.SetDefaultCursorShape(Input.CursorShape.PointingHand);
 	}
 
 	private void MouseAreaExited()
 	{
-		Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
+		_isInArea = false;
+		if (!_isGrabbing)
+		{
+			Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
+		}
 	}
 
 	private void OnGrabAreaInput(Node viewport, InputEvent @event, long shapeIdx)
@@ -46,6 +63,7 @@ public partial class Crank : Node2D
 		if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed && mouseEvent.ButtonIndex == MouseButton.Left)
 		{
 			_isGrabbing = true;
+			Input.SetDefaultCursorShape(Input.CursorShape.Drag);
 		}
 	}
 }
