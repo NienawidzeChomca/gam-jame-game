@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://b0w5hnvrb74mi"]
 
 [ext_resource type="PackedScene" uid="uid://c6wxcbrxqw8ck" path="res://scenes/crank.tscn" id="1_nnsk1"]
-[ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://c5556exda8jn2" path="res://scenes/kukirat.tscn" id="2_rwgxs"]
 
 [node name="world" type="Node2D" unique_id=18828012]
 
 [node name="Crank" parent="." unique_id=1040421028 instance=ExtResource("1_nnsk1")]
 position = Vector2(285, 221)
 
-[node name="Kukirat" type="Sprite2D" parent="." unique_id=2081071197]
-position = Vector2(160, 178)
-texture = ExtResource("2_rwgxs")
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
+position = Vector2(164, 173)
+_crank = NodePath("../Crank")
+_slowingSpeed = 5.0
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=858759092]
-position = Vector2(223, 199)
+[node name="Camera2D2" type="Camera2D" parent="Kukirat" unique_id=858759092]
+position = Vector2(59, 26)

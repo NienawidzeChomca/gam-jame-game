@@ -3,6 +3,9 @@ using System;
 
 public partial class Crank : Node2D
 {
+	[Signal]
+	public delegate void CrankedEventHandler(float angularVelocity);
+
 	private bool _isGrabbing;
 	private double _velocity;
 	private double _previousRotation;
@@ -40,7 +43,10 @@ public partial class Crank : Node2D
 
 		_previousRotation = Rotation;
 
-		GD.Print($"Velocity: {_velocity}");
+		if (!Mathf.IsZeroApprox(_velocity))
+		{
+			EmitSignal(SignalName.Cranked, (float)_velocity);
+		}
 	}
 
 	private void MouseAreaEntered()
