@@ -29,4 +29,4 @@ render_target_update_mode = 4
 
 [node name="world" parent="SubViewportContainer/SubViewport" unique_id=18828012 instance=ExtResource("1_o5qli")]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1827465981]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1933859946]
