@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b28q85ikh7y4b"]
+
+[ext_resource type="Texture2D" uid="uid://dkk7e71ge1pgm" path="res://assets/Magik.png" id="1_6ju5y"]
+[ext_resource type="Script" uid="uid://dlwba6wh25akh" path="res://scripts/MagicRat.cs" id="2_g6i08"]
+[ext_resource type="PackedScene" uid="uid://dafqhuhrpoaoa" path="res://scenes/Card.tscn" id="3_lkb1j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6i08"]
+atlas = ExtResource("1_6ju5y")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkb1j"]
+atlas = ExtResource("1_6ju5y")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6i08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkb1j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="RatShop" type="Node2D" unique_id=1245838194]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243730177]
+
+[node name="Node2D3" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
+position = Vector2(293, 177)
+
+[node name="Node2D2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
+position = Vector2(34, 177)
+
+[node name="Node2D" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
+position = Vector2(163, 177)
+
+[node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_label", "_cards")]
+z_index = -1
+position = Vector2(160, 90)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+script = ExtResource("2_g6i08")
+_label = NodePath("../MagicRatText")
+_cards = [NodePath("../Node2D"), NodePath("../Node2D2"), NodePath("../Node2D3")]
+
+[node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
+z_index = -1
+offset_top = 125.0
+offset_right = 319.0
+offset_bottom = 180.0

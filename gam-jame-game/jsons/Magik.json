@@ -1,0 +1,10 @@
+{
+    "1" : {
+        "line" : "Witaj podróżniku!",
+        "sfx" : "Tu bedzie voiceline"
+    },
+    "2" : {
+        "line" : "Pozwól, że pomogę ci",
+        "sfx" : "Xd"
+    }
+}
