@@ -1,42 +1,31 @@
 using Godot;
 using System;
 
-public partial class Card : Control
+public partial class Card : TextureRect
 {
 	[Signal]
 	public delegate void ShowCardEventHandler();
-
+	private AnimationPlayer _animPlayer;
 	[Export]
-	public Texture2D cardTexture;
-
-	public Sprite2D tekstur;
+	public Texture2D _abilityTexture;
+	private bool _isShown = false;
 
 	public override void _Ready()
 	{
-		tekstur = GetNode<Sprite2D>("Texture");
-
 		ShowCard += OnShowCard;
-		SetSize(new Vector2(56, 84));
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+		_animPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 	}
 
 	private void OnShowCard()
 	{
-		
 	}
+	
 	public override void _GuiInput(InputEvent @event)
 	{
-		//Tutaj animacja i zmiana tekstury
-		//Wysle na dc jak chciałbym by to wygladało
-
-
-		if (@event is InputEventMouseButton mbe && mbe.ButtonIndex == MouseButton.Left && mbe.Pressed)
+		if (@event is InputEventMouseButton mbe && mbe.ButtonIndex == MouseButton.Left && mbe.Pressed && !_isShown)
 		{
-			tekstur.Texture = cardTexture;
+			_animPlayer.Play("show_card");
+			_isShown = true;
 		}
 	}
 }

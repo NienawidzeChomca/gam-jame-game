@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dkk7e71ge1pgm" path="res://assets/Magik.png" id="1_6ju5y"]
 [ext_resource type="Script" uid="uid://dlwba6wh25akh" path="res://scripts/MagicRat.cs" id="2_g6i08"]
 [ext_resource type="PackedScene" uid="uid://dafqhuhrpoaoa" path="res://scenes/Card.tscn" id="3_lkb1j"]
-[ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="4_lgccy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6i08"]
 atlas = ExtResource("1_6ju5y")
@@ -27,6 +26,91 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_lkb1j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Karta1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, 230)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Karta2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, 230)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Karta3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, 230)]
+}
+
+[sub_resource type="Animation" id="Animation_lgccy"]
+resource_name = "cards_draw"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Karta1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(132, 188), Vector2(50, 42)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Karta2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.125, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(132, 188), Vector2(132, 42)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Karta3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(132, 188), Vector2(214, 42)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j6x25"]
+_data = {
+&"RESET": SubResource("Animation_lkb1j"),
+&"cards_draw": SubResource("Animation_lgccy")
+}
+
 [node name="RatShop" type="Node2D" unique_id=1245838194]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243730177]
@@ -37,13 +121,15 @@ offset_top = 125.0
 offset_right = 319.0
 offset_bottom = 180.0
 
-[node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_label", "_cards")]
+[node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_animPlayer", "_proceedBtn")]
 z_index = -1
 position = Vector2(160, 90)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
+frame = 1
+frame_progress = 0.9040295
 script = ExtResource("2_g6i08")
-_label = NodePath("../MagicRatText")
-_cards = [NodePath("../Karta1"), NodePath("../Karta2"), NodePath("../Karta3")]
+_animPlayer = NodePath("../../AnimationPlayer")
+_proceedBtn = NodePath("../ProceedButton")
 
 [node name="Control" type="Control" parent="CanvasLayer/Rato" unique_id=1329609712]
 layout_mode = 3
@@ -54,12 +140,33 @@ offset_right = 30.0
 offset_bottom = 88.0
 
 [node name="Karta1" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
-cardTexture = ExtResource("4_lgccy")
+offset_left = 160.0
+offset_top = 230.0
+offset_right = 216.0
+offset_bottom = 314.0001
 
 [node name="Karta2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
-cardTexture = ExtResource("4_lgccy")
+offset_left = 160.0
+offset_top = 230.0
+offset_right = 216.0
+offset_bottom = 314.0
 
 [node name="Karta3" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
-cardTexture = ExtResource("4_lgccy")
+offset_left = 160.0
+offset_top = 230.0
+offset_right = 216.0
+offset_bottom = 314.00012
+
+[node name="ProceedButton" type="Button" parent="CanvasLayer" unique_id=588322793]
+visible = false
+offset_left = 125.0
+offset_top = 135.0
+offset_right = 196.0
+offset_bottom = 166.0
+text = "Proceed"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131358879]
+libraries/ = SubResource("AnimationLibrary_j6x25")
 
 [connection signal="gui_input" from="CanvasLayer/Rato/Control" to="CanvasLayer/Rato" method="_on_control_gui_input"]
+[connection signal="pressed" from="CanvasLayer/ProceedButton" to="CanvasLayer/Rato" method="ProceedPressed"]
