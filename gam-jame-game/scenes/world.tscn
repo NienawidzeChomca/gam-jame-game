@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Texture2D" uid="uid://d3gpqrgi7jx82" path="res://icon-inverted.svg" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(346, 71)
@@ -19,6 +20,7 @@ size = Vector2(339, 62)
 size = Vector2(27, 263)
 
 [node name="world" type="Node2D" unique_id=18828012]
+metadata/_edit_vertical_guides_ = [173.0]
 
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
 position = Vector2(160, 89)
@@ -108,3 +110,6 @@ shape = SubResource("RectangleShape2D_yf5fn")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBorder" unique_id=1492671638]
 position = Vector2(331.5, 115.5)
 shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
+script = ExtResource("6_qfnet")

@@ -14,7 +14,7 @@ public partial class Kukirat : CharacterBody2D
 	private float _slowingSpeed = 600f;
 	
 	public float BackgroundSpeed = 0f;
-	public float DistanceTravelled = 0f;
+	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
 
 	public override void _Ready()
 	{
@@ -43,6 +43,6 @@ public partial class Kukirat : CharacterBody2D
 	{
 		BackgroundSpeed += angularVelocity * _horizontalMultiplier;
 
-		GD.Print($"{angularVelocity}");
+		//GD.Print($"{angularVelocity}");
 	}
 }
