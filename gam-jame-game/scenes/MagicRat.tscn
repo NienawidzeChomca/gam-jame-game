@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dkk7e71ge1pgm" path="res://assets/Magik.png" id="1_6ju5y"]
 [ext_resource type="Script" uid="uid://dlwba6wh25akh" path="res://scripts/MagicRat.cs" id="2_g6i08"]
 [ext_resource type="PackedScene" uid="uid://dafqhuhrpoaoa" path="res://scenes/Card.tscn" id="3_lkb1j"]
+[ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="4_lgccy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6i08"]
 atlas = ExtResource("1_6ju5y")
@@ -30,14 +31,11 @@ animations = [{
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243730177]
 
-[node name="Node2D3" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
-position = Vector2(293, 177)
-
-[node name="Node2D2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
-position = Vector2(34, 177)
-
-[node name="Node2D" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
-position = Vector2(163, 177)
+[node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
+z_index = -1
+offset_top = 125.0
+offset_right = 319.0
+offset_bottom = 180.0
 
 [node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_label", "_cards")]
 z_index = -1
@@ -45,10 +43,23 @@ position = Vector2(160, 90)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 script = ExtResource("2_g6i08")
 _label = NodePath("../MagicRatText")
-_cards = [NodePath("../Node2D"), NodePath("../Node2D2"), NodePath("../Node2D3")]
+_cards = [NodePath("../Karta1"), NodePath("../Karta2"), NodePath("../Karta3")]
 
-[node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
-z_index = -1
-offset_top = 125.0
-offset_right = 319.0
-offset_bottom = 180.0
+[node name="Control" type="Control" parent="CanvasLayer/Rato" unique_id=1329609712]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -29.0
+offset_top = 33.0
+offset_right = 30.0
+offset_bottom = 88.0
+
+[node name="Karta1" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
+cardTexture = ExtResource("4_lgccy")
+
+[node name="Karta2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
+cardTexture = ExtResource("4_lgccy")
+
+[node name="Karta3" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
+cardTexture = ExtResource("4_lgccy")
+
+[connection signal="gui_input" from="CanvasLayer/Rato/Control" to="CanvasLayer/Rato" method="_on_control_gui_input"]

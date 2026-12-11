@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c2amt4tkvu8kx"]
+
+[ext_resource type="Script" uid="uid://dye14ac8tgknx" path="res://scripts/Card.cs" id="1_5p55f"]
+[ext_resource type="Texture2D" uid="uid://bx844lafh522e" path="res://scenes/Cards.png" id="2_r67kn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brbbq"]
+atlas = ExtResource("2_r67kn")
+region = Rect2(10, 6, 60, 84)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brbbq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=2015395662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1220.0
+offset_bottom = -636.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5p55f")
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="." unique_id=588248274]
+position = Vector2(30, 42)
+sprite_frames = SubResource("SpriteFrames_g4v7s")

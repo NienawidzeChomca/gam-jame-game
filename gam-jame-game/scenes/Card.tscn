@@ -1,10 +1,70 @@
 [gd_scene format=3 uid="uid://dafqhuhrpoaoa"]
 
-[ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="1_05van"]
-[ext_resource type="Script" uid="uid://dye14ac8tgknx" path="res://scenes/Card.cs" id="1_tgmmg"]
+[ext_resource type="Script" uid="uid://dye14ac8tgknx" path="res://scripts/Card.cs" id="1_tgmmg"]
+[ext_resource type="Texture2D" uid="uid://bnvtvhd22xenh" path="res://assets/BackCard.png" id="2_tgmmg"]
 
-[node name="Node2D" type="Node2D" unique_id=1601016626]
+[sub_resource type="Animation" id="Animation_qf083"]
+resource_name = "Hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_tgmmg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4dx8l"]
+resource_name = "Show"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -112), Vector2(0, -92), Vector2(0, -107), Vector2(0, -102)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qf083"]
+_data = {
+&"Hide": SubResource("Animation_qf083"),
+&"RESET": SubResource("Animation_tgmmg"),
+&"Show": SubResource("Animation_4dx8l")
+}
+
+[node name="Card" type="Control" unique_id=2015395662]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_tgmmg")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1455355431]
-texture = ExtResource("1_05van")
+[node name="Texture" type="Sprite2D" parent="." unique_id=788944673]
+position = Vector2(28, 42)
+texture = ExtResource("2_tgmmg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=134956664]
+libraries/ = SubResource("AnimationLibrary_qf083")

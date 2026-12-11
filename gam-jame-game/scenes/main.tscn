@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3btx5bolm40g"]
 
 [ext_resource type="PackedScene" uid="uid://b0w5hnvrb74mi" path="res://scenes/world.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://b28q85ikh7y4b" path="res://scenes/MagicRat.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Control" unique_id=1626762753]
 layout_mode = 3
@@ -28,5 +29,7 @@ size = Vector2i(320, 180)
 render_target_update_mode = 4
 
 [node name="world" parent="SubViewportContainer/SubViewport" unique_id=18828012 instance=ExtResource("1_o5qli")]
+
+[node name="RatShop" parent="SubViewportContainer/SubViewport" unique_id=1245838194 instance=ExtResource("2_0wfyh")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1827465981]
