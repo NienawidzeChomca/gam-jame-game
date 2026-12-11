@@ -8,11 +8,13 @@ public partial class Kukirat : CharacterBody2D
 	private Crank _crank;
 	[Export]
 	private float _verticalSpeed = 300.0f;
-	public float HorizontalSpeed = 0f;
 	[Export]
 	private float _horizontalMultiplier = 0.5f;
 	[Export]
-	private float _slowingSpeed = 10f;
+	private float _slowingSpeed = 600f;
+	
+	public float BackgroundSpeed = 0f;
+	public float DistanceTravelled = 0f;
 
     public override void _Ready()
     {
@@ -25,10 +27,11 @@ public partial class Kukirat : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		float deltaTime = (float)delta;
 		Vector2 velocity = Velocity;
 
-		HorizontalSpeed = Math.Max(0, HorizontalSpeed - _slowingSpeed);
-		velocity.X = HorizontalSpeed;
+		BackgroundSpeed = Math.Max(0, BackgroundSpeed - _slowingSpeed * deltaTime);
+		DistanceTravelled += BackgroundSpeed * deltaTime;
 
 		velocity.Y = Input.GetAxis("up", "down") * _verticalSpeed;
 
@@ -38,7 +41,7 @@ public partial class Kukirat : CharacterBody2D
 
 	public void OnCrankCranked(float angularVelocity)
 	{
-		HorizontalSpeed += angularVelocity * _horizontalMultiplier;
+		BackgroundSpeed += angularVelocity * _horizontalMultiplier;
 
 		GD.Print($"{angularVelocity}");
 	}
