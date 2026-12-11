@@ -14,7 +14,7 @@ public partial class MagicRat : AnimatedSprite2D
 	public override void _Ready()
 	{
 		_control = GetNode<Control>("Control");
-        _control.GuiInput += OnControlGuiInput;
+		_control.GuiInput += OnControlGuiInput;
 
 		for (int i = 0; i < 3; i++)
 		{
@@ -33,20 +33,21 @@ public partial class MagicRat : AnimatedSprite2D
 	}
 
 	private void OnControlGuiInput(InputEvent @event)
-    {
+	{
 
 		//Tutaj animacja powinna być
 		//Wykonuje sie przy kliknięciu w kule
 
-        if (@event is InputEventMouseButton mbe && mbe.ButtonIndex == MouseButton.Left && mbe.Pressed)
-        {
+		if (@event is InputEventMouseButton mbe && mbe.ButtonIndex == MouseButton.Left && mbe.Pressed)
+		{
 			for (int i = 0; i < 3; i++)
 			{
 				_cards[i].GlobalPosition = new Vector2(cardStarts[i], (isShowed ? 200 : 46));
 			}
 			isShowed = !isShowed;
-        }
-    }
+		}
+	}
 	
 }
 
+// Code review: Absolute crap
