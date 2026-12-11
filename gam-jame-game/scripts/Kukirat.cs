@@ -16,13 +16,13 @@ public partial class Kukirat : CharacterBody2D
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f;
 
-    public override void _Ready()
-    {
-        if(_crank != null)
+	public override void _Ready()
+	{
+		if(_crank != null)
 			_crank.Cranked += OnCrankCranked;
 		else
 			GD.PushWarning("No crank assigned to Kukirat :(");
-    }
+	}
 
 
 	public override void _PhysicsProcess(double delta)
