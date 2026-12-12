@@ -4,18 +4,19 @@ using System.ComponentModel.DataAnnotations;
 
 public partial class Kukirat : CharacterBody2D
 {
-	[Export]
-	private Crank _crank;
-	[Export]
-	private float _verticalSpeed = 300.0f;
-	[Export]
-	private float _horizontalMultiplier = 0.5f;
-	[Export]
-	private float _slowingSpeed = 600f;
+	[Export] private Crank _crank;
+	[Export] private float _verticalSpeed = 300.0f;
+	[Export] private float _horizontalMultiplier = 0.5f;
+	[Export] private float _slowingSpeed = 60f;
+	[Export] private float _resistance = 0.002f;
+	[Export] private float _brakingMultiplier = 0.5f;
 	
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
 
+	// for display only
+	public float SpeedKmh => BackgroundSpeed * 0.1f;
+	
 	public override void _Ready()
 	{
 		if(_crank != null)
@@ -28,11 +29,20 @@ public partial class Kukirat : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		float deltaTime = (float)delta;
-		Vector2 velocity = Velocity;
 
-		BackgroundSpeed = Math.Max(0, BackgroundSpeed - _slowingSpeed * deltaTime);
+		// natural slowdown
+		BackgroundSpeed *= Mathf.Pow(0.9f, deltaTime);
+		
+		// prevents backwards movement
+		BackgroundSpeed = Mathf.Max(0f, BackgroundSpeed);
+		
+		// avoid tiny leftover speeds
+		if (BackgroundSpeed < 0.1f) BackgroundSpeed = 0f;
+		
 		DistanceTravelled += BackgroundSpeed * deltaTime;
-
+		
+		// vertical movement
+		Vector2 velocity = Velocity;
 		velocity.Y = Input.GetAxis("up", "down") * _verticalSpeed;
 
 		Velocity = velocity;
@@ -41,8 +51,17 @@ public partial class Kukirat : CharacterBody2D
 
 	public void OnCrankCranked(float angularVelocity)
 	{
-		BackgroundSpeed += angularVelocity * _horizontalMultiplier;
+		if (angularVelocity > 0f)
+		{
+			// increase resistance with speed
+			float efficiency = 1.0f / (1.0f + BackgroundSpeed * _resistance);
 
-		//GD.Print($"{angularVelocity}");
+			BackgroundSpeed += angularVelocity * _horizontalMultiplier * efficiency;
+		} 
+		else if(angularVelocity < 0f)
+		{
+			// braking
+			BackgroundSpeed += angularVelocity * _horizontalMultiplier * _brakingMultiplier;
+		}
 	}
 }
