@@ -13,6 +13,7 @@ public partial class MagicRat : AnimatedSprite2D
 	{
 		_control = GetNode<Control>("Control");
 		_control.GuiInput += OnControlGuiInput;
+		BuffCards.Instance.RefreshBuffs();
 	}
 
 	public void _WriteSpeech(int line)

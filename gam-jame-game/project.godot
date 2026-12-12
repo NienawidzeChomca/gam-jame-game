@@ -15,6 +15,10 @@ run/main_scene="uid://b3btx5bolm40g"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+BuffCards="*uid://b6d04swb823pr"
+
 [display]
 
 window/size/viewport_width=1280

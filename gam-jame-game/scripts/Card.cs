@@ -3,21 +3,15 @@ using System;
 
 public partial class Card : TextureRect
 {
-	[Signal]
-	public delegate void ShowCardEventHandler();
+	[Signal] public delegate void ShowCardEventHandler();
 	private AnimationPlayer _animPlayer;
-	[Export]
-	public Texture2D _abilityTexture;
+	[Export] private int _cardIndex;
+	[Export] public Texture2D _abilityTexture;
 	private bool _isShown = false;
 
 	public override void _Ready()
 	{
-		ShowCard += OnShowCard;
 		_animPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
-	}
-
-	private void OnShowCard()
-	{
 	}
 	
 	public override void _GuiInput(InputEvent @event)
@@ -26,6 +20,7 @@ public partial class Card : TextureRect
 		{
 			_animPlayer.Play("show_card");
 			_isShown = true;
+			BuffCards.Instance.AddCardByIndex(_cardIndex);
 		}
 	}
 }
