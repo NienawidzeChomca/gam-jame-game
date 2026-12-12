@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Texture2D" uid="uid://d3gpqrgi7jx82" path="res://icon-inverted.svg" id="4_k0juu"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(346, 71)
@@ -23,6 +24,7 @@ size = Vector2(27, 263)
 metadata/_edit_vertical_guides_ = [173.0]
 
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
+texture_filter = 1
 position = Vector2(160, 89)
 collision_mask = 2
 _crank = NodePath("../UI/Crank")
@@ -42,6 +44,15 @@ mouse_filter = 2
 z_index = 1
 position = Vector2(69, 124)
 
+[node name="DistanceBar" type="ProgressBar" parent="UI" unique_id=21361879 node_paths=PackedStringArray("_background")]
+offset_left = 82.0
+offset_top = 166.0
+offset_right = 262.0
+offset_bottom = 176.0
+show_percentage = false
+script = ExtResource("7_i7141")
+_background = NodePath("../../BackgroundParallax")
+
 [node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
 z_index = -1
 repeat_size = Vector2(380, 0)
@@ -52,7 +63,6 @@ _player = NodePath("../Kukirat")
 _currentSprite = NodePath("CurrentBackground")
 _nextSprite = NodePath("NextBackground")
 _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
-_distanceToNextBiome = 15000.0
 
 [node name="CurrentBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=724260085]
 position = Vector2(160, 30)
@@ -74,7 +84,6 @@ _player = NodePath("../Kukirat")
 _currentSprite = NodePath("CurrentBackground")
 _nextSprite = NodePath("NextBackground")
 _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
-_distanceToNextBiome = 15000.0
 
 [node name="CurrentBackground" type="Sprite2D" parent="RoadParallax" unique_id=63915350]
 z_index = -2
