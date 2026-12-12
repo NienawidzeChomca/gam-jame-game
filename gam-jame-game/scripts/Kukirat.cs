@@ -41,6 +41,8 @@ public partial class Kukirat : CharacterBody2D
 		
 		DistanceTravelled += BackgroundSpeed * deltaTime;
 		
+		GD.Print("PLAYER POSITION: " + DistanceTravelled);
+		
 		// vertical movement
 		Vector2 velocity = Velocity;
 		velocity.Y = Input.GetAxis("up", "down") * _verticalSpeed;

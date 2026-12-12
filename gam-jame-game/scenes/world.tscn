@@ -6,8 +6,19 @@
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Script" uid="uid://bsuryepvj3fi1" path="res://scripts/SpeedDisplay.cs" id="4_4mrxx"]
 [ext_resource type="Texture2D" uid="uid://d3gpqrgi7jx82" path="res://icon-inverted.svg" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://bs8xwlelijfnt" path="res://scripts/BlenderBar.cs" id="4_w7kh3"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
+[ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.8058332, 0, 0.103921436, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(346, 71)
@@ -26,7 +37,7 @@ metadata/_edit_vertical_guides_ = [173.0]
 
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
-position = Vector2(160, 89)
+position = Vector2(171, 97)
 collision_mask = 2
 _crank = NodePath("../UI/Crank")
 _slowingSpeed = 5.0
@@ -53,6 +64,17 @@ offset_bottom = 176.0
 show_percentage = false
 script = ExtResource("7_i7141")
 _background = NodePath("../../BackgroundParallax")
+
+[node name="BlenderBar" type="ProgressBar" parent="UI" unique_id=644325896 node_paths=PackedStringArray("_blenderChaser")]
+offset_left = 82.0
+offset_top = 166.0
+offset_right = 262.0
+offset_bottom = 176.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_57qmd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_d0u6y")
+show_percentage = false
+script = ExtResource("4_w7kh3")
+_blenderChaser = NodePath("../../BlenderChaser")
 
 [node name="SpeedDisplay" type="Label" parent="UI" unique_id=1321363038 node_paths=PackedStringArray("_player")]
 offset_left = 25.0
@@ -131,3 +153,7 @@ shape = SubResource("RectangleShape2D_d0u6y")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
 script = ExtResource("6_qfnet")
+
+[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player")]
+script = ExtResource("10_e3hyu")
+_player = NodePath("../Kukirat")
