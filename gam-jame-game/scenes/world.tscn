@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c6wxcbrxqw8ck" path="res://scenes/crank.tscn" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://c5556exda8jn2" path="res://scenes/kukirat.tscn" id="2_rwgxs"]
-[ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Script" uid="uid://bsuryepvj3fi1" path="res://scripts/SpeedDisplay.cs" id="4_4mrxx"]
 [ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="4_e3hyu"]
@@ -11,9 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c1gawhcnpxknm" path="res://assets/blender.png" id="6_q5onr"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
-[ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="8_7r4gi"]
-[ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="8_w7kh3"]
-[ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_xo05s"]
+[ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_dss4m"]
 [ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://cf4xiv7b1fyql" path="res://assets/sky_ss.png" id="11_o8fc1"]
@@ -159,32 +156,32 @@ script = ExtResource("4_4mrxx")
 _player = NodePath("../../Kukirat")
 
 [node name="HeartsContainer" type="HBoxContainer" parent="UI" unique_id=871864753]
-offset_right = 634.0
+offset_right = 699.0
 offset_bottom = 40.0
 alignment = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/HeartsContainer" unique_id=981865264]
 visible = false
 layout_mode = 2
-texture = ExtResource("8_xo05s")
+texture = ExtResource("8_dss4m")
 stretch_mode = 4
 
 [node name="TextureRect2" type="TextureRect" parent="UI/HeartsContainer" unique_id=451110390]
 visible = false
 layout_mode = 2
-texture = ExtResource("8_xo05s")
+texture = ExtResource("8_dss4m")
 stretch_mode = 4
 
 [node name="TextureRect3" type="TextureRect" parent="UI/HeartsContainer" unique_id=268461116]
 visible = false
 layout_mode = 2
-texture = ExtResource("8_xo05s")
+texture = ExtResource("8_dss4m")
 stretch_mode = 4
 
 [node name="TextureRect4" type="TextureRect" parent="UI/HeartsContainer" unique_id=596324678]
 visible = false
 layout_mode = 2
-texture = ExtResource("8_xo05s")
+texture = ExtResource("8_dss4m")
 stretch_mode = 4
 
 [node name="BossFightSprite" type="Sprite2D" parent="UI" unique_id=740805229]
@@ -193,21 +190,14 @@ position = Vector2(512, 340.00003)
 scale = Vector2(0.22265635, 0.22265635)
 texture = ExtResource("8_xo05s")
 
-[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_nextSprite")]
 z_index = -1
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
 script = ExtResource("3_71j4m")
 _speedMultiplier = 0.5
 _player = NodePath("../Kukirat")
-_currentSprite = NodePath("")
 _nextSprite = NodePath("NextBackground")
-_biome1Texture = ExtResource("3_4wyf3")
-_biome2Texture = ExtResource("4_k0juu")
-_biome3Texture = ExtResource("8_xo05s")
-_bossFightBarSprite = NodePath("../UI/BossFightSprite")
-_blenderChaser = NodePath("../BlenderChaser")
-_blenderBar = NodePath("../UI/BlenderBar")
 
 [node name="CurrentBackground" type="AnimatedSprite2D" parent="BackgroundParallax" unique_id=248005310]
 position = Vector2(-180, 0)
@@ -224,20 +214,13 @@ position = Vector2(160, 30)
 scale = Vector2(3, 0.503125)
 texture = ExtResource("4_k0juu")
 
-[node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
+[node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_nextSprite")]
 z_index = -2
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
 script = ExtResource("3_71j4m")
 _player = NodePath("../Kukirat")
-_currentSprite = NodePath("")
 _nextSprite = NodePath("NextBackground")
-_biome1Texture = ExtResource("3_4wyf3")
-_biome2Texture = ExtResource("4_k0juu")
-_biome3Texture = ExtResource("8_xo05s")
-_bossFightBarSprite = NodePath("../UI/BossFightSprite")
-_blenderChaser = NodePath("../BlenderChaser")
-_blenderBar = NodePath("../UI/BlenderBar")
 
 [node name="CurrentBackground" type="AnimatedSprite2D" parent="RoadParallax" unique_id=583363389]
 z_index = -2
