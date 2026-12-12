@@ -18,3 +18,7 @@ position = Vector2(0, 7)
 shape = SubResource("RectangleShape2D_126ht")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=116038912]
+limit_left = 16
+limit_top = 30
+limit_right = 320
+limit_bottom = 165
