@@ -9,7 +9,7 @@ public partial class BlenderChaser : Node
 	[Export] private EndlessBackground _background;
 	
 
-	[Export] private float _speed = 250.0f;
+	[Export] private float _speed = 500.0f;
 	[Export] private float _startingDistanceBehind = 1000.0f;
 	[Export] private float _maxTrackingDistance = 2000.0f;
 

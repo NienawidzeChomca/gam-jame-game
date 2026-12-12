@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 [ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="8_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="8_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
@@ -28,7 +29,7 @@ corner_radius_bottom_left = 6
 size = Vector2(650, 105)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(25, 376)
+size = Vector2(25, 437)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(639, 62)
@@ -109,7 +110,13 @@ text = "24 km/h"
 script = ExtResource("4_4mrxx")
 _player = NodePath("../../Kukirat")
 
-[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
+[node name="BossFightSprite" type="Sprite2D" parent="UI" unique_id=740805229]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(512, 340.00003)
+scale = Vector2(0.22265635, 0.22265635)
+texture = ExtResource("8_xo05s")
+
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
 z_index = -1
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
@@ -118,7 +125,12 @@ _speedMultiplier = 0.5
 _player = NodePath("../Kukirat")
 _currentSprite = NodePath("CurrentBackground")
 _nextSprite = NodePath("NextBackground")
-_biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
+_biome1Texture = ExtResource("3_4wyf3")
+_biome2Texture = ExtResource("4_k0juu")
+_biome3Texture = ExtResource("8_xo05s")
+_bossFightBarSprite = NodePath("../UI/BossFightSprite")
+_blenderChaser = NodePath("../BlenderChaser")
+_blenderBar = NodePath("../UI/BlenderBar")
 
 [node name="CurrentBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=724260085]
 position = Vector2(-180, 0)
@@ -132,7 +144,7 @@ position = Vector2(160, 30)
 scale = Vector2(3, 0.503125)
 texture = ExtResource("4_k0juu")
 
-[node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
+[node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
 z_index = -2
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
@@ -140,7 +152,12 @@ script = ExtResource("3_71j4m")
 _player = NodePath("../Kukirat")
 _currentSprite = NodePath("CurrentBackground")
 _nextSprite = NodePath("NextBackground")
-_biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
+_biome1Texture = ExtResource("3_4wyf3")
+_biome2Texture = ExtResource("4_k0juu")
+_biome3Texture = ExtResource("8_xo05s")
+_bossFightBarSprite = NodePath("../UI/BossFightSprite")
+_blenderChaser = NodePath("../BlenderChaser")
+_blenderBar = NodePath("../UI/BlenderBar")
 
 [node name="CurrentBackground" type="Sprite2D" parent="RoadParallax" unique_id=63915350]
 z_index = -2
@@ -165,7 +182,7 @@ position = Vector2(315, 35.5)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBorder" unique_id=1908971777]
-position = Vector2(2.5, 172)
+position = Vector2(-9, 200.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBorder" unique_id=2072495323]
