@@ -19,10 +19,10 @@ public partial class Obstacles : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-    mKukirat = GetNode<Kukirat>("../Kukirat");
-    
-    // spawn first wall
-    spawnWall(new(RIGHTCLIP, ranks[GD.RandRange(0, 2)]));
+	mKukirat = GetNode<Kukirat>("../Kukirat");
+	
+	// spawn first wall
+	spawnWall(new(RIGHTCLIP, ranks[GD.RandRange(0, 2)]));
 	}
 
   private float lastSpawnTravelledDistance = 0.0f;
@@ -30,44 +30,44 @@ public partial class Obstacles : Node2D
 	
 	public override void _Process(double delta)
 	{
-    if(mWalls.Count > 0 && mWalls.Peek().Position.X <= LEFTCLIP)
-      mWalls.Dequeue().QueueFree();
+	if(mWalls.Count > 0 && mWalls.Peek().Position.X <= LEFTCLIP)
+	  mWalls.Dequeue().QueueFree();
 
-    float deltaSpawnTravelled = mKukirat.DistanceTravelled - lastSpawnTravelledDistance;
+	float deltaSpawnTravelled = mKukirat.DistanceTravelled - lastSpawnTravelledDistance;
 
-    if(deltaSpawnTravelled >= WALLSPACING)
-    {
-      lastSpawnTravelledDistance = mKukirat.DistanceTravelled;
-      spawnWall(new(RIGHTCLIP, ranks[GD.RandRange(0,2)]));
-    }
+	if(deltaSpawnTravelled >= WALLSPACING)
+	{
+	  lastSpawnTravelledDistance = mKukirat.DistanceTravelled;
+	  spawnWall(new(RIGHTCLIP, ranks[GD.RandRange(0,2)]));
+	}
 
-    float deltaTravelled = mKukirat.DistanceTravelled - lastTravelledDistance;
+	float deltaTravelled = mKukirat.DistanceTravelled - lastTravelledDistance;
 
-    foreach(Node2D wall in mWalls)
-      wall.Position -= new Vector2(deltaTravelled, 0.0f);
+	foreach(Node2D wall in mWalls)
+	  wall.Position -= new Vector2(deltaTravelled, 0.0f);
 
+	lastTravelledDistance = mKukirat.DistanceTravelled;
 	}
 
   private void spawnWall(Vector2 pos)
   {
-    GD.Print("SPAWNING WALL");
-    Node2D wall = mWallScene.Instantiate<Node2D>();
+	GD.Print("SPAWNING WALL");
+	Node2D wall = mWallScene.Instantiate<Node2D>();
 
-    GD.Print($"Instance: {wall}");
-    GD.Print($"Position: {pos}");
-    AddChild(wall);
-    wall.Position = pos;
+	GD.Print($"Instance: {wall}");
+	GD.Print($"Position: {pos}");
+	AddChild(wall);
+	wall.Position = pos;
 
-    mWalls.Enqueue(wall);
-    GD.Print($"Children: {GetChildCount()}");
+	mWalls.Enqueue(wall);
+	GD.Print($"Children: {GetChildCount()}");
   }
 
   private void popWall()
   {
-    if(mWalls.Count == 0)
-      return;
+	if(mWalls.Count == 0)
+	  return;
 
-    mWalls.Dequeue().QueueFree();
+	mWalls.Dequeue().QueueFree();
   }
 }
-
