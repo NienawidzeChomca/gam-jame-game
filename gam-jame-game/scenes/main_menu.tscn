@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://emwetjvrns14"]
+
+[ext_resource type="Script" uid="uid://cj7vqvhl8v2xj" path="res://scripts/menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://tiwstanvnpm0" path="res://assets/baner.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="3_8ln24"]
+
+[node name="MainMenu" type="Node2D" unique_id=247442435]
+script = ExtResource("1_bqqt6")
+
+[node name="Title" type="Label" parent="." unique_id=1627105990]
+offset_left = 640.0
+offset_top = -100.0
+offset_right = 1280.0
+offset_bottom = 100.0
+rotation = 0.34906584
+theme_override_font_sizes/font_size = 24
+text = "Ratatatata
+Extreme Blend"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1629456393]
+offset_top = 300.0
+offset_right = 640.0
+offset_bottom = 779.9999
+rotation = -0.34906584
+
+[node name="Buttons" type="VBoxContainer" parent="CenterContainer" unique_id=1094160973]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="CenterContainer/Buttons" unique_id=819866885]
+layout_mode = 2
+text = "PLAY"
+
+[node name="Options" type="Button" parent="CenterContainer/Buttons" unique_id=1271871170]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="Controls" type="Button" parent="CenterContainer/Buttons" unique_id=1138054661]
+layout_mode = 2
+text = "CONTROLS"
+
+[node name="Credits" type="Button" parent="CenterContainer/Buttons" unique_id=514657578]
+layout_mode = 2
+text = "CREDITS"
+
+[node name="Exit" type="Button" parent="CenterContainer/Buttons" unique_id=759266316]
+layout_mode = 2
+text = "EXIT"
+
+[node name="Settings" type="VBoxContainer" parent="CenterContainer" unique_id=1287889383]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/Settings" unique_id=621336493]
+layout_mode = 2
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="info" type="Label" parent="CenterContainer/Settings" unique_id=1922644286]
+layout_mode = 2
+text = "(we don't work right now)"
+horizontal_alignment = 1
+
+[node name="fullscreen" type="CheckBox" parent="CenterContainer/Settings" unique_id=751739590]
+layout_mode = 2
+text = "FULLSCREEN"
+
+[node name="volume" type="HSlider" parent="CenterContainer/Settings" unique_id=364594400]
+custom_minimum_size = Vector2(80, 60)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label" type="Label" parent="CenterContainer/Settings/volume" unique_id=976956490]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "GAME VOLUME"
+
+[node name="Back" type="Button" parent="CenterContainer/Settings" unique_id=2021828328]
+layout_mode = 2
+text = "SAVE AND GO BACK"
+
+[node name="Controls" type="VBoxContainer" parent="CenterContainer" unique_id=361638300]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/Controls" unique_id=1351596033]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Movement:
+W / ↑ - Up
+S / ↓ - Down
+Handcrank - Change speed
+Other:
+Esc - Pause game"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="CenterContainer/Controls" unique_id=597679976]
+layout_mode = 2
+text = "GO BACK"
+
+[node name="Credits" type="VBoxContainer" parent="CenterContainer" unique_id=544676388]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="CenterContainer/Credits" unique_id=1544837752]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "srutututu
+srutututu"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="CenterContainer/Credits" unique_id=2144265756]
+layout_mode = 2
+text = "GO BACK"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1118709798]
+z_index = -4096
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_wu84c")
+flip_v = true
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=2063368321]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -125.0
+offset_right = -230.00024
+offset_bottom = 125.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_8ln24")
+
+[connection signal="pressed" from="CenterContainer/Buttons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/Buttons/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CenterContainer/Buttons/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="CenterContainer/Buttons/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="CenterContainer/Buttons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="toggled" from="CenterContainer/Settings/fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="value_changed" from="CenterContainer/Settings/volume" to="." method="_on_volume_value_changed"]
+[connection signal="pressed" from="CenterContainer/Settings/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CenterContainer/Controls/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CenterContainer/Credits/Back" to="." method="_on_back_pressed"]
