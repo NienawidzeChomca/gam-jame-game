@@ -12,9 +12,17 @@ public partial class EndlessBackground : Parallax2D
 	[Export] private Sprite2D _currentSprite;
 	[Export] private Sprite2D _nextSprite;
 
-	[Export] private Texture2D[] _biomeTextures;
+	[ExportGroup("(three) biomes")] 
+	[Export] private Texture2D _biome1Texture;
+	[Export] private Texture2D _biome2Texture;
+	[Export] private Texture2D _biome3Texture;
+	
 	[Export] private float _distancePerBiome = 15000f;
 	[Export] private float _fadeDuration = 1.5f;
+
+	[Export] private Sprite2D _bossFightBarSprite;
+	[Export] private BlenderChaser _blenderChaser;
+	[Export] private BlenderBar _blenderBar;
 
 	public float BiomeProgressPercent = 0f;
 
@@ -53,26 +61,42 @@ public partial class EndlessBackground : Parallax2D
 
 	public void StartBiomeTransition()
 	{
-		if (_biomeTextures == null || _biomeTextures.Length <= 1) return;
+		if (_biome1Texture == null || _biome2Texture == null || _biome3Texture == null) return;
+		if (_currentBiomeIndex >= 3) return;
 
 		_transition = true;
-
 		_previousThreshold = _nextThreshold;
 		_nextThreshold += _distancePerBiome;
 		
 		// picks next biome and loops back to 0 at the end
-		int nextIndex = (_currentBiomeIndex + 1) % _biomeTextures.Length;
-		_nextSprite.Texture = _biomeTextures[nextIndex];
+		int targetBiome = _currentBiomeIndex + 1;
+		Texture2D targetTexture = targetBiome == 2 ? _biome2Texture : _biome3Texture;
+		if (_nextSprite != null)
+		{
+			_nextSprite.Texture = targetTexture;
+			
+			Tween tween = CreateTween();
+			tween.TweenProperty(_nextSprite, "modulate:a", 1.0f, _fadeDuration);
+			tween.TweenCallback(Callable.From(() => FinishBiomeTransition(targetBiome, targetTexture)));
+		}
+		
 
-		Tween tween = CreateTween();
-		tween.TweenProperty(_nextSprite, "modulate:a", 1.0f, _fadeDuration);
-		tween.TweenCallback(Callable.From(() => FinishBiomeTransition(nextIndex)));
+		if (_currentBiomeIndex == 2)
+		{
+			Color color = _bossFightBarSprite.Modulate;
+			color.A = 1;
+			_bossFightBarSprite.Modulate = color;
+			
+			//this is a horrible solution but it works.
+			_blenderBar.QueueFree();
+			_blenderChaser.QueueFree();
+		}
 	}
 
-	private void FinishBiomeTransition(int newIndex)
+	private void FinishBiomeTransition(int newBiome, Texture2D newTexture)
 	{
-		_currentBiomeIndex = newIndex;
-		_currentSprite.Texture = _biomeTextures[_currentBiomeIndex];
+		_currentBiomeIndex = newBiome;
+		_currentSprite.Texture = newTexture;
 	
 		Color color = _nextSprite.Modulate;
 		color.A = 0;
@@ -83,6 +107,7 @@ public partial class EndlessBackground : Parallax2D
 
 	public float GetBiomeProgressPercent(float distanceTravelled)
 	{
+		if (_currentBiomeIndex >= 3) return 0f; 
 		float distanceInCurrentBiome = distanceTravelled - _previousThreshold;
 		return Mathf.Clamp((distanceInCurrentBiome / _distancePerBiome) * 100f, 0f, 100f);
 	}
