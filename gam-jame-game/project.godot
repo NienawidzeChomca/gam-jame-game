@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gam-jame-game"
-run/main_scene="uid://emwetjvrns14"
+run/main_scene="uid://b0w5hnvrb74mi"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,11 +21,10 @@ BuffCards="*uid://b6d04swb823pr"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/resizable=false
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
 [dotnet]

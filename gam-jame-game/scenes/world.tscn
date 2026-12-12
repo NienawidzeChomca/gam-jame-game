@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://c1gawhcnpxknm" path="res://assets/blender.png" id="6_q5onr"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
+[ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="8_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
@@ -23,23 +25,23 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
-size = Vector2(346, 71)
+size = Vector2(650, 105)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(25, 276)
+size = Vector2(25, 376)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(339, 62)
+size = Vector2(639, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
-size = Vector2(27, 263)
+size = Vector2(27, 334.5)
 
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
-position = Vector2(171, 97)
+position = Vector2(171, 194)
 collision_mask = 2
 _crank = NodePath("../UI/Crank")
 _verticalSpeed = 150.0
@@ -47,23 +49,30 @@ _slowingSpeed = 5.0
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1
-offset_left = -160.0
-offset_top = -90.0
-offset_right = 160.0
-offset_bottom = 90.0
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
 mouse_filter = 2
+
+[node name="Camera2D2" type="Camera2D" parent="Kukirat" unique_id=479026531]
+limit_left = 16
+limit_top = 30
+limit_right = 320
+limit_bottom = 330
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=610482977]
 
 [node name="Crank" parent="UI" unique_id=1040421028 instance=ExtResource("1_nnsk1")]
 z_index = 1
-position = Vector2(69, 124)
+position = Vector2(138, 248)
+scale = Vector2(2, 2)
 
 [node name="DistanceBar" type="ProgressBar" parent="UI" unique_id=21361879 node_paths=PackedStringArray("_background", "_playerPositionSprite")]
-offset_left = 82.0
-offset_top = 166.0
-offset_right = 262.0
-offset_bottom = 176.0
+offset_left = 164.0
+offset_top = 332.0
+offset_right = 524.0
+offset_bottom = 352.0
 show_percentage = false
 script = ExtResource("7_i7141")
 _background = NodePath("../../BackgroundParallax")
@@ -71,14 +80,13 @@ _playerPositionSprite = NodePath("PlayerPositionSprite2D")
 
 [node name="PlayerPositionSprite2D" type="Sprite2D" parent="UI/DistanceBar" unique_id=1356602043]
 position = Vector2(-4.499997, -4.499997)
-scale = Vector2(0.62500024, 0.62500024)
 texture = ExtResource("4_e3hyu")
 
 [node name="BlenderBar" type="ProgressBar" parent="UI" unique_id=644325896 node_paths=PackedStringArray("_blenderChaser", "_blenderPositionSprite")]
-offset_left = 82.0
-offset_top = 166.0
-offset_right = 262.0
-offset_bottom = 176.0
+offset_left = 164.0
+offset_top = 332.0
+offset_right = 524.0
+offset_bottom = 352.0
 theme_override_styles/background = SubResource("StyleBoxEmpty_57qmd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_d0u6y")
 show_percentage = false
@@ -88,7 +96,7 @@ _blenderPositionSprite = NodePath("BlenderPositionSprite2D")
 
 [node name="BlenderPositionSprite2D" type="Sprite2D" parent="UI/BlenderBar" unique_id=1065854695]
 position = Vector2(-4, -3.999998)
-scale = Vector2(0.4848485, 0.4390244)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_q5onr")
 
 [node name="SpeedDisplay" type="Label" parent="UI" unique_id=1321363038 node_paths=PackedStringArray("_player")]
@@ -103,7 +111,7 @@ _player = NodePath("../../Kukirat")
 
 [node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
 z_index = -1
-repeat_size = Vector2(380, 0)
+repeat_size = Vector2(1000, 0)
 repeat_times = 2
 script = ExtResource("3_71j4m")
 _speedMultiplier = 0.5
@@ -113,9 +121,10 @@ _nextSprite = NodePath("NextBackground")
 _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
 
 [node name="CurrentBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=724260085]
-position = Vector2(160, 30)
-scale = Vector2(3, 0.503125)
-texture = ExtResource("3_4wyf3")
+position = Vector2(-180, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("8_w7kh3")
+centered = false
 
 [node name="NextBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=754002784]
 modulate = Color(1, 1, 1, 0)
@@ -125,7 +134,7 @@ texture = ExtResource("4_k0juu")
 
 [node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
 z_index = -2
-repeat_size = Vector2(750, 0)
+repeat_size = Vector2(1000, 0)
 repeat_times = 2
 script = ExtResource("3_71j4m")
 _player = NodePath("../Kukirat")
@@ -135,9 +144,10 @@ _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu"
 
 [node name="CurrentBackground" type="Sprite2D" parent="RoadParallax" unique_id=63915350]
 z_index = -2
-position = Vector2(208, 124)
-scale = Vector2(6.015625, 1)
-texture = ExtResource("3_4wyf3")
+position = Vector2(-180, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("8_7r4gi")
+centered = false
 
 [node name="NextBackground" type="Sprite2D" parent="RoadParallax" unique_id=654947757]
 modulate = Color(1, 1, 1, 0)
@@ -151,19 +161,19 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=1288151668]
-position = Vector2(163, 18.5)
+position = Vector2(315, 35.5)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBorder" unique_id=1908971777]
-position = Vector2(2.5, 122)
+position = Vector2(2.5, 172)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBorder" unique_id=2072495323]
-position = Vector2(169.5, 216)
+position = Vector2(319.5, 391.075)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBorder" unique_id=1492671638]
-position = Vector2(331.5, 115.5)
+position = Vector2(626, 203.75)
 shape = SubResource("RectangleShape2D_d0u6y")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
@@ -173,3 +183,6 @@ script = ExtResource("6_qfnet")
 script = ExtResource("10_e3hyu")
 _player = NodePath("../Kukirat")
 _background = NodePath("../BackgroundParallax")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1204865030]
+position = Vector2(610, 315)

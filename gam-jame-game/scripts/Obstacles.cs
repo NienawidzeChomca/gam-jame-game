@@ -6,15 +6,15 @@ public partial class Obstacles : Node2D
 {
 	private Kukirat mKukirat;
 
-	private const float WALLSPACING = 300.0f;
-	private const ushort MAXWALLSINFRAME = 5;
-	private const short LEFTCLIP = -1;
-	private const short RIGHTCLIP = 335;
+  private const float WALLSPACING = 400.0f;
+  private const ushort MAXWALLSINFRAME = 5;
+  private const short LEFTCLIP = -128;
+  private const short RIGHTCLIP = 615;
 
-	private PackedScene mWallScene = GD.Load<PackedScene>("res://scenes/wall.tscn");
-
-	private Queue<Node2D> mWalls = new();
-	private static readonly short[] ranks = { 84, 121, 162 };
+  private PackedScene mWallScene = GD.Load<PackedScene>("res://scenes/wall.tscn");
+   
+  private Queue<Node2D> mWalls = new();
+  private static readonly short[] ranks = {121, 215, 317};
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
