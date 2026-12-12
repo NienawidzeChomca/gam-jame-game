@@ -2,16 +2,158 @@
 
 [ext_resource type="PackedScene" uid="uid://c6wxcbrxqw8ck" path="res://scenes/crank.tscn" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://c5556exda8jn2" path="res://scenes/kukirat.tscn" id="2_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
+[ext_resource type="Script" uid="uid://bsuryepvj3fi1" path="res://scripts/SpeedDisplay.cs" id="4_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://d3gpqrgi7jx82" path="res://icon-inverted.svg" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://bs8xwlelijfnt" path="res://scripts/BlenderBar.cs" id="4_w7kh3"]
+[ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
+[ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.8058332, 0, 0.103921436, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(346, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(25, 276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(339, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(27, 263)
 
 [node name="world" type="Node2D" unique_id=18828012]
-
-[node name="Crank" parent="." unique_id=1040421028 instance=ExtResource("1_nnsk1")]
-position = Vector2(285, 221)
+metadata/_edit_vertical_guides_ = [173.0]
 
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
-position = Vector2(164, 173)
-_crank = NodePath("../Crank")
+texture_filter = 1
+position = Vector2(171, 97)
+collision_mask = 2
+_crank = NodePath("../UI/Crank")
 _slowingSpeed = 5.0
 
-[node name="Camera2D2" type="Camera2D" parent="Kukirat" unique_id=858759092]
-position = Vector2(59, 26)
+[node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
+z_index = -1
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=610482977]
+
+[node name="Crank" parent="UI" unique_id=1040421028 instance=ExtResource("1_nnsk1")]
+z_index = 1
+position = Vector2(69, 124)
+
+[node name="DistanceBar" type="ProgressBar" parent="UI" unique_id=21361879 node_paths=PackedStringArray("_background")]
+offset_left = 82.0
+offset_top = 166.0
+offset_right = 262.0
+offset_bottom = 176.0
+show_percentage = false
+script = ExtResource("7_i7141")
+_background = NodePath("../../BackgroundParallax")
+
+[node name="BlenderBar" type="ProgressBar" parent="UI" unique_id=644325896 node_paths=PackedStringArray("_blenderChaser")]
+offset_left = 82.0
+offset_top = 166.0
+offset_right = 262.0
+offset_bottom = 176.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_57qmd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_d0u6y")
+show_percentage = false
+script = ExtResource("4_w7kh3")
+_blenderChaser = NodePath("../../BlenderChaser")
+
+[node name="SpeedDisplay" type="Label" parent="UI" unique_id=1321363038 node_paths=PackedStringArray("_player")]
+offset_left = 25.0
+offset_top = 13.0
+offset_right = 73.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 12
+text = "24 km/h"
+script = ExtResource("4_4mrxx")
+_player = NodePath("../../Kukirat")
+
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
+z_index = -1
+repeat_size = Vector2(380, 0)
+repeat_times = 2
+script = ExtResource("3_71j4m")
+_speedMultiplier = 0.5
+_player = NodePath("../Kukirat")
+_currentSprite = NodePath("CurrentBackground")
+_nextSprite = NodePath("NextBackground")
+_biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
+
+[node name="CurrentBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=724260085]
+position = Vector2(160, 30)
+scale = Vector2(3, 0.503125)
+texture = ExtResource("3_4wyf3")
+
+[node name="NextBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=754002784]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(160, 30)
+scale = Vector2(3, 0.503125)
+texture = ExtResource("4_k0juu")
+
+[node name="RoadParallax" type="Parallax2D" parent="." unique_id=958234701 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
+z_index = -2
+repeat_size = Vector2(750, 0)
+repeat_times = 2
+script = ExtResource("3_71j4m")
+_player = NodePath("../Kukirat")
+_currentSprite = NodePath("CurrentBackground")
+_nextSprite = NodePath("NextBackground")
+_biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
+
+[node name="CurrentBackground" type="Sprite2D" parent="RoadParallax" unique_id=63915350]
+z_index = -2
+position = Vector2(208, 124)
+scale = Vector2(6.015625, 1)
+texture = ExtResource("3_4wyf3")
+
+[node name="NextBackground" type="Sprite2D" parent="RoadParallax" unique_id=654947757]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+position = Vector2(208, 124)
+scale = Vector2(6.015625, 1)
+texture = ExtResource("4_k0juu")
+
+[node name="WorldBorder" type="StaticBody2D" parent="." unique_id=1973118576]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=1288151668]
+position = Vector2(163, 18.5)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBorder" unique_id=1908971777]
+position = Vector2(2.5, 122)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBorder" unique_id=2072495323]
+position = Vector2(169.5, 216)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBorder" unique_id=1492671638]
+position = Vector2(331.5, 115.5)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
+script = ExtResource("6_qfnet")
+
+[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player")]
+script = ExtResource("10_e3hyu")
+_player = NodePath("../Kukirat")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cutmtbk4bmdsv"]
+
+[ext_resource type="Texture2D" uid="uid://cyintt7848nbv" path="res://assets/mexican wall.png" id="1_wykyb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dm25p"]
+size = Vector2(32, 46)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=817358419]
+
+[node name="MexicanWall" type="Sprite2D" parent="." unique_id=962934515]
+texture = ExtResource("1_wykyb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=916676704]
+shape = SubResource("RectangleShape2D_dm25p")
