@@ -10,11 +10,14 @@ public partial class Kukirat : CharacterBody2D
 	[Export] private float _slowingSpeed = 60f;
 	[Export] private float _resistance = 0.002f;
 	[Export] private float _brakingMultiplier = 0.5f;
+	[Export] private HBoxContainer _heartsContainer;
 	
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
 
 	public float SpeedKmh => Math.Abs(BackgroundSpeed * 0.1f);
+	private int _hp = 3;
+
 
 	public override void _Ready()
 	{
@@ -22,6 +25,8 @@ public partial class Kukirat : CharacterBody2D
 			_crank.Cranked += OnCrankCranked;
 		else
 			GD.PushWarning("No crank assigned to Kukirat :(");
+
+		UpdateHearts();
 	}
 
 
@@ -64,5 +69,34 @@ public partial class Kukirat : CharacterBody2D
 			// braking
 			BackgroundSpeed += angularVelocity * _horizontalMultiplier * _brakingMultiplier;
 		}
+	}
+
+	public void OnObstaclesBodyEntered(Node2D body)
+	{
+		_hp = Mathf.Max(0, _hp - 1);
+		UpdateHearts();
+
+		if (_hp <= 0)
+		{
+			Restart();
+		}
+	}
+
+	private void UpdateHearts()
+	{
+		if (_heartsContainer == null) return;
+
+		for (int i = 0; i < _heartsContainer.GetChildCount(); i++)
+		{
+			if (_heartsContainer.GetChild(i) is CanvasItem heart)
+			{
+				heart.Visible = i < _hp;
+			}
+		}
+	}
+
+	private void Restart()
+	{
+		
 	}
 }

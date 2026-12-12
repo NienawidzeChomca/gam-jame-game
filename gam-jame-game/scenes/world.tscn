@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 [ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="8_7r4gi"]
 [ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="8_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_xo05s"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
@@ -39,13 +40,14 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
-[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
 collision_mask = 2
 _crank = NodePath("../UI/Crank")
 _verticalSpeed = 150.0
 _slowingSpeed = 5.0
+_heartsContainer = NodePath("../UI/HeartsContainer")
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1
@@ -108,6 +110,35 @@ theme_override_font_sizes/font_size = 12
 text = "24 km/h"
 script = ExtResource("4_4mrxx")
 _player = NodePath("../../Kukirat")
+
+[node name="HeartsContainer" type="HBoxContainer" parent="UI" unique_id=871864753]
+offset_right = 634.0
+offset_bottom = 40.0
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/HeartsContainer" unique_id=981865264]
+visible = false
+layout_mode = 2
+texture = ExtResource("8_xo05s")
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="UI/HeartsContainer" unique_id=451110390]
+visible = false
+layout_mode = 2
+texture = ExtResource("8_xo05s")
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="UI/HeartsContainer" unique_id=268461116]
+visible = false
+layout_mode = 2
+texture = ExtResource("8_xo05s")
+stretch_mode = 4
+
+[node name="TextureRect4" type="TextureRect" parent="UI/HeartsContainer" unique_id=596324678]
+visible = false
+layout_mode = 2
+texture = ExtResource("8_xo05s")
+stretch_mode = 4
 
 [node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite")]
 z_index = -1
