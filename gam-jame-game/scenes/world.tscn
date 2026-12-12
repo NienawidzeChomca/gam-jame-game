@@ -28,9 +28,7 @@ collision_mask = 2
 _crank = NodePath("../UI/Crank")
 _slowingSpeed = 5.0
 
-[node name="Camera2D2" type="Camera2D" parent="Kukirat" unique_id=858759092]
-
-[node name="ReferenceRect" type="ReferenceRect" parent="Kukirat/Camera2D2" unique_id=1227549664]
+[node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1
 offset_left = -160.0
 offset_top = -90.0
