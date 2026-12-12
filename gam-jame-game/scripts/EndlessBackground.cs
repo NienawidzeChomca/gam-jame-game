@@ -80,4 +80,10 @@ public partial class EndlessBackground : Parallax2D
 		
 		_transition = false;
 	}
+
+	public float GetBiomeProgressPercent(float distanceTravelled)
+	{
+		float distanceInCurrentBiome = distanceTravelled - _previousThreshold;
+		return Mathf.Clamp((distanceInCurrentBiome / _distancePerBiome) * 100f, 0f, 100f);
+	}
 }

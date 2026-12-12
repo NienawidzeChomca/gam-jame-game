@@ -6,6 +6,8 @@ public partial class BlenderChaser : Node
     [Signal] public delegate void BlenderProgressUpdatedEventHandler(float progress);
 
     [Export] private Kukirat _player;
+    [Export] private EndlessBackground _background;
+    
 
     [Export] private float _speed = 250.0f;
     [Export] private float _startingDistanceBehind = 1000.0f;
@@ -41,7 +43,7 @@ public partial class BlenderChaser : Node
             GD.Print("BLENDER POSITION: " + BlenderDistanceTravelled);
         }
 
-        float progress = Mathf.Clamp((1.0f - (distanceBehind / _maxTrackingDistance)) * 100f, 0f, 100f);
+        float progress = _background.GetBiomeProgressPercent(BlenderDistanceTravelled);
 
         EmitSignal(SignalName.BlenderProgressUpdated, progress);
     }

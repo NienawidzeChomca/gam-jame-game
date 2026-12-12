@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dkf1t4uhsbv63" path="res://icon.svg" id="3_4wyf3"]
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Script" uid="uid://bsuryepvj3fi1" path="res://scripts/SpeedDisplay.cs" id="4_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="4_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://d3gpqrgi7jx82" path="res://icon-inverted.svg" id="4_k0juu"]
 [ext_resource type="Script" uid="uid://bs8xwlelijfnt" path="res://scripts/BlenderBar.cs" id="4_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://c1gawhcnpxknm" path="res://assets/blender.png" id="6_q5onr"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
@@ -56,7 +58,7 @@ mouse_filter = 2
 z_index = 1
 position = Vector2(69, 124)
 
-[node name="DistanceBar" type="ProgressBar" parent="UI" unique_id=21361879 node_paths=PackedStringArray("_background")]
+[node name="DistanceBar" type="ProgressBar" parent="UI" unique_id=21361879 node_paths=PackedStringArray("_background", "_playerPositionSprite")]
 offset_left = 82.0
 offset_top = 166.0
 offset_right = 262.0
@@ -64,8 +66,14 @@ offset_bottom = 176.0
 show_percentage = false
 script = ExtResource("7_i7141")
 _background = NodePath("../../BackgroundParallax")
+_playerPositionSprite = NodePath("PlayerPositionSprite2D")
 
-[node name="BlenderBar" type="ProgressBar" parent="UI" unique_id=644325896 node_paths=PackedStringArray("_blenderChaser")]
+[node name="PlayerPositionSprite2D" type="Sprite2D" parent="UI/DistanceBar" unique_id=1356602043]
+position = Vector2(-4.499997, -4.499997)
+scale = Vector2(0.62500024, 0.62500024)
+texture = ExtResource("4_e3hyu")
+
+[node name="BlenderBar" type="ProgressBar" parent="UI" unique_id=644325896 node_paths=PackedStringArray("_blenderChaser", "_blenderPositionSprite")]
 offset_left = 82.0
 offset_top = 166.0
 offset_right = 262.0
@@ -75,6 +83,12 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_d0u6y")
 show_percentage = false
 script = ExtResource("4_w7kh3")
 _blenderChaser = NodePath("../../BlenderChaser")
+_blenderPositionSprite = NodePath("BlenderPositionSprite2D")
+
+[node name="BlenderPositionSprite2D" type="Sprite2D" parent="UI/BlenderBar" unique_id=1065854695]
+position = Vector2(-4, -3.999998)
+scale = Vector2(0.4848485, 0.4390244)
+texture = ExtResource("6_q5onr")
 
 [node name="SpeedDisplay" type="Label" parent="UI" unique_id=1321363038 node_paths=PackedStringArray("_player")]
 offset_left = 25.0
@@ -127,7 +141,7 @@ texture = ExtResource("3_4wyf3")
 [node name="NextBackground" type="Sprite2D" parent="RoadParallax" unique_id=654947757]
 modulate = Color(1, 1, 1, 0)
 z_index = -2
-position = Vector2(208, 124)
+position = Vector2(331, 88)
 scale = Vector2(6.015625, 1)
 texture = ExtResource("4_k0juu")
 
@@ -154,6 +168,7 @@ shape = SubResource("RectangleShape2D_d0u6y")
 [node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
 script = ExtResource("6_qfnet")
 
-[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player")]
+[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player", "_background")]
 script = ExtResource("10_e3hyu")
 _player = NodePath("../Kukirat")
+_background = NodePath("../BackgroundParallax")
