@@ -14,6 +14,8 @@ public partial class Kukirat : CharacterBody2D
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
 
+	public float SpeedKmh => BackgroundSpeed * 0.1f;
+
 	public override void _Ready()
 	{
 		if(_crank != null)
