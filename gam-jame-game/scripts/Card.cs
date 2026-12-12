@@ -21,6 +21,13 @@ public partial class Card : TextureRect
 			_animPlayer.Play("show_card");
 			_isShown = true;
 			BuffCards.Instance.AddCardByIndex(_cardIndex);
+
+			EmitSignal(SignalName.ShowCard);
 		}
+	}
+
+	public void SwapTexture()
+	{
+		Texture = BuffCards.Instance.BuffsQueue[_cardIndex].Icon;
 	}
 }

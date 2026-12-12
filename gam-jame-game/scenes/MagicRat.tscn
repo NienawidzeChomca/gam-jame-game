@@ -112,6 +112,7 @@ _data = {
 }
 
 [node name="RatShop" type="Node2D" unique_id=1245838194]
+metadata/_edit_vertical_guides_ = [-116.0]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243730177]
 
@@ -121,7 +122,7 @@ offset_top = 125.0
 offset_right = 319.0
 offset_bottom = 180.0
 
-[node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_animPlayer", "_proceedBtn")]
+[node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_animPlayer", "_proceedBtn", "_cards")]
 z_index = -1
 position = Vector2(160, 90)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
@@ -130,6 +131,7 @@ frame_progress = 0.9040295
 script = ExtResource("2_g6i08")
 _animPlayer = NodePath("../../AnimationPlayer")
 _proceedBtn = NodePath("../ProceedButton")
+_cards = [NodePath("../Karta1"), NodePath("../Karta2"), NodePath("../Karta3")]
 
 [node name="Control" type="Control" parent="CanvasLayer/Rato" unique_id=1329609712]
 layout_mode = 3

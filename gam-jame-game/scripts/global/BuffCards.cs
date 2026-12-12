@@ -20,17 +20,17 @@ public partial class BuffCards : Node
 			new Buff{
 				BuffName = "Placeholder1",
 				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/mexican wall.png")
+				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
 			},
 			new Buff{
 				BuffName = "Placeholder2",
 				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/mexican wall.png")
+				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
 			},
 			new Buff{
 				BuffName = "Placeholder3",
 				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/mexican wall.png")
+				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
 			}
 		];
     }

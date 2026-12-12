@@ -7,13 +7,22 @@ public partial class MagicRat : AnimatedSprite2D
 	private Control _control;
 	[Export] private AnimationPlayer _animPlayer;
 	[Export] private Button _proceedBtn;
+	[Export] private Card[] _cards;
 	private bool _isShown = false;
-	
+	private int _cardsShown = 0;
+
 	public override void _Ready()
 	{
 		_control = GetNode<Control>("Control");
 		_control.GuiInput += OnControlGuiInput;
 		BuffCards.Instance.RefreshBuffs();
+		if (_cards != null)
+		{
+			foreach (Card card in _cards)
+			{
+				card.ShowCard += CardShownReceive;
+			}
+		}
 	}
 
 	public void _WriteSpeech(int line)
@@ -31,14 +40,15 @@ public partial class MagicRat : AnimatedSprite2D
 		}
 	}
 
-	public async void ProceedPressed()
+	public void CardShownReceive()
 	{
-		_proceedBtn.Visible = false;
-
-		_animPlayer.PlayBackwards("cards_draw");
-		await ToSignal(_animPlayer, AnimationPlayer.SignalName.AnimationFinished);
-
-		_control.MouseFilter = Control.MouseFilterEnum.Stop;
+		_proceedBtn.Visible = true;
+		_cardsShown++;
 	}
-	
+
+	public void ProceedPressed()
+	{
+		// Changing scene: TBA
+	}
+
 }
