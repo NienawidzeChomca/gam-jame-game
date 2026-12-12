@@ -10,6 +10,8 @@ public partial class Kukirat : CharacterBody2D
 	[Export] private float _slowingSpeed = 60f;
 	[Export] private float _resistance = 0.002f;
 	[Export] private float _brakingMultiplier = 0.5f;
+	[Export] private AnimatedSprite2D sprite { get; set; }
+	[Export] private CpuParticles2D particles { get; set; }
 	
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
@@ -22,6 +24,7 @@ public partial class Kukirat : CharacterBody2D
 			_crank.Cranked += OnCrankCranked;
 		else
 			GD.PushWarning("No crank assigned to Kukirat :(");
+		particles.Emitting = false;
 	}
 
 
@@ -47,6 +50,23 @@ public partial class Kukirat : CharacterBody2D
 		velocity.Y = Input.GetAxis("up", "down") * _verticalSpeed;
 
 		Velocity = velocity;
+		GD.Print(BackgroundSpeed);
+		if (BackgroundSpeed <= 0.1)
+		{
+			if (sprite.Animation != "idle")
+			{
+				sprite.Play("idle");
+			}
+			particles.Emitting = false;
+		} 
+		else if (BackgroundSpeed > 0.1)
+		{
+			if (sprite.Animation != "ride")
+			{
+				sprite.Play("ride");
+			}
+			particles.Emitting = true;
+		}
 		MoveAndSlide();
 	}
 
