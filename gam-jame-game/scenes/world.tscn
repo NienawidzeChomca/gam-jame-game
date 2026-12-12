@@ -11,9 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://c1gawhcnpxknm" path="res://assets/blender.png" id="6_q5onr"]
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
-[ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="8_7r4gi"]
-[ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://cf4xiv7b1fyql" path="res://assets/sky_ss.png" id="11_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://b8xrwobrja68l" path="res://assets/floor_ss.png" id="12_o8fc1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
 
@@ -23,6 +23,50 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo05s"]
+atlas = ExtResource("11_o8fc1")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dss4m"]
+atlas = ExtResource("11_o8fc1")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4bsb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo05s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dss4m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 0.5
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t5mc"]
+atlas = ExtResource("12_o8fc1")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lakw3"]
+atlas = ExtResource("12_o8fc1")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cqeeq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t5mc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lakw3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(650, 105)
@@ -116,14 +160,17 @@ repeat_times = 2
 script = ExtResource("3_71j4m")
 _speedMultiplier = 0.5
 _player = NodePath("../Kukirat")
-_currentSprite = NodePath("CurrentBackground")
+_currentSprite = NodePath("")
 _nextSprite = NodePath("NextBackground")
 _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
 
-[node name="CurrentBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=724260085]
+[node name="CurrentBackground" type="AnimatedSprite2D" parent="BackgroundParallax" unique_id=248005310]
 position = Vector2(-180, 0)
 scale = Vector2(2, 2)
-texture = ExtResource("8_w7kh3")
+sprite_frames = SubResource("SpriteFrames_q4bsb")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6449308
 centered = false
 
 [node name="NextBackground" type="Sprite2D" parent="BackgroundParallax" unique_id=754002784]
@@ -138,15 +185,16 @@ repeat_size = Vector2(1000, 0)
 repeat_times = 2
 script = ExtResource("3_71j4m")
 _player = NodePath("../Kukirat")
-_currentSprite = NodePath("CurrentBackground")
+_currentSprite = NodePath("")
 _nextSprite = NodePath("NextBackground")
 _biomeTextures = Array[Texture2D]([ExtResource("3_4wyf3"), ExtResource("4_k0juu")])
 
-[node name="CurrentBackground" type="Sprite2D" parent="RoadParallax" unique_id=63915350]
+[node name="CurrentBackground" type="AnimatedSprite2D" parent="RoadParallax" unique_id=583363389]
 z_index = -2
 position = Vector2(-180, 0)
 scale = Vector2(2, 2)
-texture = ExtResource("8_7r4gi")
+sprite_frames = SubResource("SpriteFrames_cqeeq")
+autoplay = "default"
 centered = false
 
 [node name="NextBackground" type="Sprite2D" parent="RoadParallax" unique_id=654947757]
