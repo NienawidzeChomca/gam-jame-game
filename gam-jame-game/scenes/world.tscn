@@ -11,8 +11,11 @@
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 [ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_dss4m"]
 [ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
+[ext_resource type="Texture2D" uid="uid://bqr3cfr5b8b8j" path="res://assets/elements_0_ss.png" id="10_7t5mc"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://0m3aa812k11y" path="res://assets/elements_1_ss.png" id="11_lakw3"]
 [ext_resource type="SpriteFrames" uid="uid://d1jvcky84684y" path="res://background_frames.tres" id="11_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://r40hf3arikjb" path="res://assets/elements_2_ss.png" id="12_pm21f"]
 [ext_resource type="SpriteFrames" uid="uid://dmo3wj7bren52" path="res://road_frames.tres" id="12_xo05s"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
@@ -23,6 +26,102 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lf6f"]
+atlas = ExtResource("10_7t5mc")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iits"]
+atlas = ExtResource("10_7t5mc")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo54l"]
+atlas = ExtResource("11_lakw3")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpybi"]
+atlas = ExtResource("11_lakw3")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctatt"]
+atlas = ExtResource("12_pm21f")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgqkh"]
+atlas = ExtResource("12_pm21f")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_munwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lf6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": 1,
+"name": &"biome1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}],
+"loop": 1,
+"name": &"biome2",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgqkh")
+}],
+"loop": 1,
+"name": &"biome3",
+"speed": 2.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ts3gi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lf6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iits")
+}],
+"loop": 1,
+"name": &"biome1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo54l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpybi")
+}],
+"loop": 1,
+"name": &"biome2",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctatt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgqkh")
+}],
+"loop": 1,
+"name": &"biome3",
+"speed": 2.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(650, 105)
@@ -111,7 +210,7 @@ script = ExtResource("4_4mrxx")
 _player = NodePath("../../Kukirat")
 
 [node name="HeartsContainer" type="HBoxContainer" parent="UI" unique_id=871864753]
-offset_right = 699.0
+offset_right = 640.0
 offset_bottom = 40.0
 alignment = 2
 
@@ -145,7 +244,28 @@ position = Vector2(512, 340.00003)
 scale = Vector2(0.22265635, 0.22265635)
 texture = ExtResource("8_xo05s")
 
-[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
+[node name="ElementsParallax" type="Parallax2D" parent="." unique_id=1357125991]
+z_index = 2
+repeat_size = Vector2(1000, 0)
+repeat_times = 2
+
+[node name="CurrentBackground" type="AnimatedSprite2D" parent="ElementsParallax" unique_id=58793343]
+z_index = -2
+position = Vector2(-180, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_munwf")
+animation = &"biome3"
+centered = false
+
+[node name="NextBackground" type="AnimatedSprite2D" parent="ElementsParallax" unique_id=1238247963]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+position = Vector2(331, 88)
+scale = Vector2(6.015625, 1)
+sprite_frames = SubResource("SpriteFrames_ts3gi")
+animation = &"biome2"
+
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_elementsParallax", "_currentElementsSprite", "_nextElementsSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
 z_index = -1
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
@@ -157,9 +277,9 @@ _nextSprite = NodePath("NextBackground")
 _roadParallax = NodePath("../RoadParallax")
 _currentRoadSprite = NodePath("../RoadParallax/CurrentBackground")
 _nextRoadSprite = NodePath("../RoadParallax/NextBackground")
-_biome1Anim = "biome1"
-_biome2Anim = "biome2"
-_biome3Anim = "biome3"
+_elementsParallax = NodePath("../ElementsParallax")
+_currentElementsSprite = NodePath("../ElementsParallax/CurrentBackground")
+_nextElementsSprite = NodePath("../ElementsParallax/NextBackground")
 _bossFightBarSprite = NodePath("../UI/BossFightSprite")
 _blenderChaser = NodePath("../BlenderChaser")
 _blenderBar = NodePath("../UI/BlenderBar")
@@ -188,7 +308,7 @@ z_index = -2
 position = Vector2(-180, 0)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("12_xo05s")
-animation = &"biome1"
+animation = &"biome3"
 centered = false
 
 [node name="NextBackground" type="AnimatedSprite2D" parent="RoadParallax" unique_id=478556897]

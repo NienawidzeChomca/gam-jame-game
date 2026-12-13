@@ -1,42 +1,65 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d1jvcky84684y"]
 
-[ext_resource type="Texture2D" uid="uid://b1imkvhmmqidx" path="res://assets/sky.png" id="1_1vh7g"]
 [ext_resource type="Texture2D" uid="uid://cf4xiv7b1fyql" path="res://assets/sky_0_ss.png" id="2_8vk5o"]
 [ext_resource type="Texture2D" uid="uid://dw1otpkq1la1i" path="res://assets/sky_1_ss.png" id="3_ejqmn"]
 [ext_resource type="Texture2D" uid="uid://bpqik4rgr8fv5" path="res://assets/sky_2_ss.png" id="4_r0fs2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg51w"]
+atlas = ExtResource("2_8vk5o")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vh7g"]
+atlas = ExtResource("2_8vk5o")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vk5o"]
+atlas = ExtResource("3_ejqmn")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejqmn"]
+atlas = ExtResource("3_ejqmn")
+region = Rect2(500, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0fs2"]
+atlas = ExtResource("4_r0fs2")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfkxv"]
+atlas = ExtResource("4_r0fs2")
+region = Rect2(500, 0, 500, 180)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_1vh7g")
+"texture": SubResource("AtlasTexture_cg51w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_8vk5o")
+"texture": SubResource("AtlasTexture_1vh7g")
 }],
 "loop": 1,
 "name": &"biome1",
-"speed": 5.0
+"speed": 0.5
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_ejqmn")
+"texture": SubResource("AtlasTexture_8vk5o")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_ejqmn")
+"texture": SubResource("AtlasTexture_ejqmn")
 }],
 "loop": 1,
 "name": &"biome2",
-"speed": 5.0
+"speed": 0.5
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_r0fs2")
+"texture": SubResource("AtlasTexture_r0fs2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_r0fs2")
+"texture": SubResource("AtlasTexture_dfkxv")
 }],
 "loop": 1,
 "name": &"biome3",
-"speed": 5.0
+"speed": 0.5
 }]

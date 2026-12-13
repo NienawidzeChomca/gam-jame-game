@@ -1,42 +1,47 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dmo3wj7bren52"]
 
-[ext_resource type="Texture2D" uid="uid://dpio1rk63uv5o" path="res://assets/floor.png" id="1_ph627"]
 [ext_resource type="Texture2D" uid="uid://b8xrwobrja68l" path="res://assets/floor_0_ss.png" id="2_ksclp"]
-[ext_resource type="Texture2D" uid="uid://xcr7iqutk7d5" path="res://assets/floor_1_ss.png" id="3_dgapm"]
-[ext_resource type="Texture2D" uid="uid://cpmm66p5jkcph" path="res://assets/floor_2_ss.png" id="4_yvl0o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_646il"]
+atlas = ExtResource("2_ksclp")
+region = Rect2(0, 0, 500, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hbea"]
+atlas = ExtResource("2_ksclp")
+region = Rect2(500, 0, 500, 180)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_ph627")
+"texture": SubResource("AtlasTexture_646il")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_ksclp")
+"texture": SubResource("AtlasTexture_4hbea")
 }],
 "loop": 1,
 "name": &"biome1",
-"speed": 5.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_dgapm")
+"texture": SubResource("AtlasTexture_646il")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_dgapm")
+"texture": SubResource("AtlasTexture_4hbea")
 }],
 "loop": 1,
 "name": &"biome2",
-"speed": 5.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_yvl0o")
+"texture": SubResource("AtlasTexture_646il")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_yvl0o")
+"texture": SubResource("AtlasTexture_4hbea")
 }],
 "loop": 1,
 "name": &"biome3",
-"speed": 5.0
+"speed": 2.0
 }]
