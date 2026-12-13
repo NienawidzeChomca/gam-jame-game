@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://hd5byx52xmo7" path="res://assets/Buttons/exit_normal.png" id="15_vr8o3"]
 [ext_resource type="Texture2D" uid="uid://fgo5afrroc8x" path="res://assets/Buttons/exit_pressed.png" id="16_1a85y"]
 [ext_resource type="Texture2D" uid="uid://0fajh3k37uki" path="res://assets/Buttons/exit_hover.png" id="17_hl5e0"]
+[ext_resource type="AudioStream" uid="uid://cgih100mueuk7" path="res://assets/sfx/dzemik.ogg" id="19_hstxw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
 atlas = ExtResource("2_rtw2f")
@@ -203,6 +204,10 @@ offset_bottom = 125.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("3_8ln24")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=182592971]
+stream = ExtResource("19_hstxw")
+autoplay = true
 
 [connection signal="pressed" from="CenterContainer/Buttons/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CenterContainer/Buttons/Options" to="." method="_on_options_pressed"]

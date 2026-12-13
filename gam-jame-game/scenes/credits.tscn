@@ -184,7 +184,7 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/Musician" unique_id=1393345096]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "SFX"
+text = "SFX & Music"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -193,7 +193,7 @@ autowrap_mode = 3
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
 theme_override_font_sizes/font_size = 20
-text = "idk"
+text = "Mater"
 horizontal_alignment = 1
 vertical_alignment = 1
 
