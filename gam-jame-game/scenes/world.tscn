@@ -210,7 +210,7 @@ script = ExtResource("4_4mrxx")
 _player = NodePath("../../Kukirat")
 
 [node name="HeartsContainer" type="HBoxContainer" parent="UI" unique_id=871864753]
-offset_right = 640.0
+offset_right = 630.0
 offset_bottom = 40.0
 alignment = 2
 
