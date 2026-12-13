@@ -98,6 +98,11 @@ public partial class EndlessBackground : Parallax2D
 					music.Stream = biome3Stream;
 					music.Play();
 				}
+
+				if (_player.DistanceTravelled >= _nextThreshold)
+				{
+					GetNode<SceneManager>("/root/SceneManager").ChangeSceneToRestart();
+				}
 				break;
 		}
 

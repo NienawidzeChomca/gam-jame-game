@@ -47,7 +47,7 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_ysrky")
 theme_override_font_sizes/font_size = 48
-text = "YOU LOSE"
+text = "YOU WIN!"
 
 [node name="TextureButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1208783539]
 layout_mode = 2
