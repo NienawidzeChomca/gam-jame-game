@@ -65,14 +65,13 @@ public partial class Obstacles : Node2D
 
 	private void spawnWallWave()
 	{
-		int firstIndex = GD.RandRange(0, 2);
-		spawnWall(new Vector2(RIGHTCLIP, ranks[firstIndex]));
-
 		if (GD.RandRange(0, 2) == 0)
 		{
-			int secondIndex = (firstIndex + GD.RandRange(1, 2)) % ranks.Length;
-			spawnWall(new Vector2(RIGHTCLIP, ranks[secondIndex]));
+			spawnWall(new Vector2(RIGHTCLIP, ranks[0]));
+			spawnWall(new Vector2(RIGHTCLIP, ranks[2]));
 		}
+		else
+			spawnWall(new Vector2(RIGHTCLIP, ranks[1]));
 	}
 
 	private void popWall()
