@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://emwetjvrns14"]
 
 [ext_resource type="Script" uid="uid://cj7vqvhl8v2xj" path="res://scripts/menu.gd" id="1_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://ishc3ywnokqh" path="res://assets/mainmenu.png" id="2_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://bblge5fg1gsfg" path="res://assets/mainmenu-export.png" id="2_gw5y6"]
 [ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="3_8ln24"]
 [ext_resource type="Texture2D" uid="uid://cbruf48t0ieiu" path="res://assets/Buttons/play_normal.png" id="3_a8gd2"]
 [ext_resource type="Texture2D" uid="uid://bpv12f0w2gxwj" path="res://assets/Buttons/button_normal.png" id="3_oa1go"]
@@ -22,22 +22,15 @@
 [ext_resource type="Script" uid="uid://crcamdv1xwwcw" path="res://scenes/Fullscreen.cs" id="18_gw5y6"]
 [ext_resource type="AudioStream" uid="uid://cgih100mueuk7" path="res://assets/sfx/dzemik.ogg" id="19_hstxw"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
-atlas = ExtResource("2_rtw2f")
-region = Rect2(0, 0, 320, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lgwnu"]
-atlas = ExtResource("2_rtw2f")
-region = Rect2(320, 0, 320, 180)
+[sub_resource type="AtlasTexture" id="AtlasTexture_svtp6"]
+atlas = ExtResource("2_gw5y6")
+region = Rect2(0, 0, 321, 180)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q4bsb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5dd4i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lgwnu")
+"texture": SubResource("AtlasTexture_svtp6")
 }],
 "loop": 1,
 "name": &"default",
