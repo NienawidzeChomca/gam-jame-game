@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://cv6qk4eca4l6i"]
-
-[node name="SmallLaser" type="Node2D" unique_id=661436495]
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=478025288]
