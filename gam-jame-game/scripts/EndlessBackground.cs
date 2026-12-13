@@ -171,9 +171,6 @@ public partial class EndlessBackground : Parallax2D
 			color.A = 1;
 			_bossFightBarSprite.Modulate = color;
 			
-			//this is a horrible solution but it works.
-			_blenderBar.QueueFree();
-			_blenderChaser.QueueFree();
 		}
 	}
 
