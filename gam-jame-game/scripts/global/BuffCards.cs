@@ -18,19 +18,24 @@ public partial class BuffCards : Node
 
 		AllBuffs = [
 			new Buff{
-				BuffName = "Placeholder1",
-				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
+				BuffName = "Heartly Donut",
+				DialogueText = "+ One Bonus Life\n- Increased Blender's Speed",
+				Icon = GD.Load<Texture2D>("res://assets/1.png")
 			},
 			new Buff{
-				BuffName = "Placeholder2",
-				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
+				BuffName = "Devil's Engine",
+				DialogueText = "+ Increased Kukirin's Speed by 25%\n- Increased Kukirin's Slowdown Rate by 50%",
+				Icon = GD.Load<Texture2D>("res://assets/2.png")
 			},
 			new Buff{
-				BuffName = "Placeholder3",
-				DialogueText = "Desc Placeholder1",
-				Icon = GD.Load<Texture2D>("res://assets/BackCard.png")
+				BuffName = "Happy Carrot",
+				DialogueText = "+ One Bonus Life\n- One Less Life",
+				Icon = GD.Load<Texture2D>("res://assets/3.png")
+			},
+			new Buff{
+				BuffName = "Blended Revenge",
+				DialogueText = "+ Skip First Biome\n- One Less Life",
+				Icon = GD.Load<Texture2D>("res://assets/4.png")
 			}
 		];
     }

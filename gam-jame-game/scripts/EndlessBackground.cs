@@ -9,13 +9,19 @@ public partial class EndlessBackground : Parallax2D
 	[Export] private float _speedMultiplier = 1.0f;
 	
 	[Export] private Kukirat _player;
-	[Export] private Sprite2D _currentSprite;
-	[Export] private Sprite2D _nextSprite;
+	[Export] private AnimatedSprite2D _currentSprite;
+	[Export] private AnimatedSprite2D _nextSprite;
 
-	[ExportGroup("(three) biomes")] 
-	[Export] private Texture2D _biome1Texture;
-	[Export] private Texture2D _biome2Texture;
-	[Export] private Texture2D _biome3Texture;
+	[ExportGroup("road")] 
+	[Export] private Parallax2D _roadParallax;
+	[Export] private float _roadSpeedMultiplier = 1.5f;
+	[Export] private AnimatedSprite2D _currentRoadSprite;
+	[Export] private AnimatedSprite2D _nextRoadSprite;
+
+	[ExportGroup("(three) biome animation names")] 
+	[Export] private string _biome1Anim = "default";
+	[Export] private string _biome2Anim = "default";
+	[Export] private string _biome3Anim = "default";
 	
 	[Export] private float _distancePerBiome = 15000f;
 	[Export] private float _fadeDuration = 1.5f;
@@ -26,7 +32,7 @@ public partial class EndlessBackground : Parallax2D
 
 	public float BiomeProgressPercent = 0f;
 
-	private int _currentBiomeIndex = 0;
+	private int _currentBiomeIndex = 1;
 	private bool _transition = false;
 	private float _previousThreshold = 0f;
 	private float _nextThreshold = 15000f;
@@ -35,6 +41,10 @@ public partial class EndlessBackground : Parallax2D
 	{
 		_previousThreshold = 0f;
 		_nextThreshold = _distancePerBiome;
+		
+		_currentSprite.Play(_biome1Anim);
+		_currentRoadSprite.Play(_biome1Anim);
+		
 	}
 	
 	public override void _Process(double delta)
@@ -47,9 +57,13 @@ public partial class EndlessBackground : Parallax2D
 			offset.X -= _player.BackgroundSpeed * (float)delta * _speedMultiplier;
 			ScrollOffset = offset;
 
+			Vector2 roadOffset = _roadParallax.ScrollOffset;
+			roadOffset.X -= _player.BackgroundSpeed * (float)delta * _roadSpeedMultiplier;
+			_roadParallax.ScrollOffset = roadOffset;
+			
 			float distanceInCurrentBiome =  _player.DistanceTravelled - _previousThreshold;
 			BiomeProgressPercent = Mathf.Clamp((distanceInCurrentBiome / _distancePerBiome) * 100f, 0f, 100f);
-
+			
 			EmitSignal(SignalName.BiomeProgressUpdated, BiomeProgressPercent);
 		}
 
@@ -61,27 +75,35 @@ public partial class EndlessBackground : Parallax2D
 
 	public void StartBiomeTransition()
 	{
-		if (_biome1Texture == null || _biome2Texture == null || _biome3Texture == null) return;
 		if (_currentBiomeIndex >= 3) return;
 
 		_transition = true;
 		_previousThreshold = _nextThreshold;
 		_nextThreshold += _distancePerBiome;
 		
-		// picks next biome and loops back to 0 at the end
+		// picks next biome and loops back to 1 at the end
 		int targetBiome = _currentBiomeIndex + 1;
-		Texture2D targetTexture = targetBiome == 2 ? _biome2Texture : _biome3Texture;
+		string targetAnimation = targetBiome == 2 ? _biome2Anim : _biome3Anim;
+
+		Tween tween = CreateTween();
+		tween.SetParallel(true);
+
 		if (_nextSprite != null)
 		{
-			_nextSprite.Texture = targetTexture;
-			
-			Tween tween = CreateTween();
+			_nextSprite.Play(targetAnimation);
 			tween.TweenProperty(_nextSprite, "modulate:a", 1.0f, _fadeDuration);
-			tween.TweenCallback(Callable.From(() => FinishBiomeTransition(targetBiome, targetTexture)));
 		}
+
+		if (_nextRoadSprite != null)
+		{
+			_nextRoadSprite.Play(targetAnimation);
+			tween.TweenProperty(_nextRoadSprite, "modulate:a", 1.0f, _fadeDuration);
+		}
+
+		tween.Chain().TweenCallback(Callable.From(() => FinishBiomeTransition(targetBiome, targetAnimation)));
 		
 
-		if (_currentBiomeIndex == 2)
+		if (targetBiome == 3)
 		{
 			Color color = _bossFightBarSprite.Modulate;
 			color.A = 1;
@@ -93,16 +115,40 @@ public partial class EndlessBackground : Parallax2D
 		}
 	}
 
-	private void FinishBiomeTransition(int newBiome, Texture2D newTexture)
+	private void FinishBiomeTransition(int newBiome, string newAnimation)
 	{
 		_currentBiomeIndex = newBiome;
-		_currentSprite.Texture = newTexture;
+		
+		// background
+		
+		if (_currentSprite == null) return;
+		if (_nextSprite == null) return;
+		
+		_currentSprite.Play(newAnimation);
+		_currentSprite.Frame = _nextSprite.Frame;
+		_currentSprite.FrameProgress = _nextSprite.FrameProgress;
 	
 		Color color = _nextSprite.Modulate;
 		color.A = 0;
 		_nextSprite.Modulate = color;
+		_nextSprite.Stop();
+		
+		// road
+		
+		if (_currentRoadSprite == null) return;
+		if (_nextRoadSprite == null) return;
+		
+		_currentRoadSprite.Play(newAnimation);
+		_currentRoadSprite.Frame = _nextRoadSprite.Frame;
+		_currentRoadSprite.FrameProgress = _nextRoadSprite.FrameProgress;
+		
+		Color color2 = _nextSprite.Modulate;
+		color2.A = 0;
+		_nextRoadSprite.Modulate = color2;
+		_nextRoadSprite.Stop();
 		
 		_transition = false;
+		
 	}
 
 	public float GetBiomeProgressPercent(float distanceTravelled)
