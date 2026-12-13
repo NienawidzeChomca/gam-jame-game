@@ -1,0 +1,344 @@
+[gd_scene format=3 uid="uid://w4f1ec8meyft"]
+
+[ext_resource type="Script" uid="uid://bjjv5tbnw4hue" path="res://scripts/credits.gd" id="1_2ckv8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cnydr"]
+
+[node name="Credits" type="CanvasLayer" unique_id=1859375320 node_paths=PackedStringArray("scroll_container")]
+script = ExtResource("1_2ckv8")
+scroll_container = NodePath("Control/ScrollContainer")
+
+[node name="Control" type="Control" parent="." unique_id=2002265420]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Border" type="ColorRect" parent="Control" unique_id=1527743205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95686275, 0.95686275, 0.95686275, 1)
+
+[node name="Inside" type="ColorRect" parent="Control/Border" unique_id=2087421521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101960786, 0.10980392, 0.17254902, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control" unique_id=596903279]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(412, 340)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 212.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="CreditsBox" type="VBoxContainer" parent="Control/ScrollContainer" unique_id=1388913256]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="Control/ScrollContainer/CreditsBox" unique_id=1166547461]
+layout_mode = 2
+theme_override_constants/separation = 90
+theme_override_styles/separator = SubResource("StyleBoxEmpty_cnydr")
+
+[node name="SpecialThanks" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1061319481]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/SpecialThanks" unique_id=1546017483]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SPECIAL THANKS"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/SpecialThanks" unique_id=907245686]
+custom_maximum_size = Vector2(230, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "YOU THE PLAYER
+mr. Fuba (for inspiration on game idea)
+mr. Sikora Eryk
+Godot Creators
+mr. Swarm"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="GameCreators" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1348017380]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/GameCreators" unique_id=363465118]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Game Creators"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentDuo" type="Label" parent="Control/ScrollContainer/CreditsBox/GameCreators" unique_id=136534772]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mater
+irt3n
+Dominican \"Kom9w\" Republic
+mcdonaldscook
+Knajpa
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Programmers" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1980526234]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/Programmers" unique_id=549655268]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Programmers"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentIRT3N" type="Label" parent="Control/ScrollContainer/CreditsBox/Programmers" unique_id=1000682601]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "irt3n
+mcodnaldscook
+Knajpa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Artists" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1736303661]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/Artists" unique_id=498262437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Artists"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentMater" type="Label" parent="Control/ScrollContainer/CreditsBox/Artists" unique_id=1395843261]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mater
+Dominican \"Kom9w\" Republic"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IdeaProviders" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1839892839]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/IdeaProviders" unique_id=1034122331]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Idea Provider"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentDuo" type="Label" parent="Control/ScrollContainer/CreditsBox/IdeaProviders" unique_id=15190234]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "irt3n"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Musician" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1644916804]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/Musician" unique_id=1393345096]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentMater" type="Label" parent="Control/ScrollContainer/CreditsBox/Musician" unique_id=1450245971]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "idk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SoundsUsed" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1767931040]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/SoundsUsed" unique_id=1686486229]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Sounds used from"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/SoundsUsed" unique_id=866613641]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "pixabay"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PolishPrimeMinister" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1195999882]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/PolishPrimeMinister" unique_id=1178297557]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Polish Prime Minister"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/PolishPrimeMinister" unique_id=588863285]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Donald Tusk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UIDesigner" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=491661147]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/UIDesigner" unique_id=1814338495]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "UI Designer"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentMater" type="Label" parent="Control/ScrollContainer/CreditsBox/UIDesigner" unique_id=371431193]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mater"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GitCommiter" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1824593522]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/GitCommiter" unique_id=1886890747]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Git Commiter"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentDuo" type="Label" parent="Control/ScrollContainer/CreditsBox/GitCommiter" unique_id=2063536578]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "irt3n
+Mater
+Dominican \"Kom9w\" Republic
+mcdonaldscook
+Knajpa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JuiceArtist" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=296671865]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/JuiceArtist" unique_id=1204195556]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Juice Artist"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentMater" type="Label" parent="Control/ScrollContainer/CreditsBox/JuiceArtist" unique_id=1097150674]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mater"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PolishPresident" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1036980958]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/PolishPresident" unique_id=1290188837]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Polish President"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/PolishPresident" unique_id=1982185129]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Karol Nawrocki"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AIUser" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=200834189]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/AIUser" unique_id=1536535774]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "AI Users"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/AIUser" unique_id=746524494]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "none ;)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="Control/ScrollContainer/CreditsBox" unique_id=2104643779]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_cnydr")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="Control" unique_id=1977664334]
+volume_db = -4.0
+autoplay = true
