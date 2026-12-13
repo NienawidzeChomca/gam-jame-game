@@ -84,13 +84,14 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
-[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
 collision_mask = 2
+_crank = NodePath("../UI/Crank")
 _verticalSpeed = 250.0
 _slowingSpeed = 5.0
-_crank = NodePath("../UI/Crank")
+_heartsContainer = NodePath("../UI/HeartsContainer")
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1

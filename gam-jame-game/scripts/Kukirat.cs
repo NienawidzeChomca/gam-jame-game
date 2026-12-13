@@ -28,6 +28,7 @@ public partial class Kukirat : CharacterBody2D
 		else
 			GD.PushWarning("No crank assigned to Kukirat :(");
 
+		_hp = 3;
 		UpdateHearts();
 		particles.Emitting = false;
 	}
@@ -104,7 +105,11 @@ public partial class Kukirat : CharacterBody2D
 
 	private void UpdateHearts()
 	{
-		if (_heartsContainer == null) return;
+		if (_heartsContainer == null)
+		{
+			GD.PushError("BLAD");
+			return;
+		}
 
 		for (int i = 0; i < _heartsContainer.GetChildCount(); i++)
 		{
