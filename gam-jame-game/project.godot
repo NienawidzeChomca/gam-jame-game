@@ -33,6 +33,10 @@ window/stretch/scale_mode="integer"
 
 project/assembly_name="gam-jame-game"
 
+[gui]
+
+theme/custom_font="uid://djiu30c5w3x3o"
+
 [input]
 
 ui_cancel={

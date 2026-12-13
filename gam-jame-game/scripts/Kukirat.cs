@@ -35,19 +35,22 @@ public partial class Kukirat : CharacterBody2D
 		{
 			switch (buff.BuffName)
 			{
+				// 	DialogueText = "+ One Bonus Life\n- Increased Blender's Speed",
 				case "Heartly Donut":
 					_hp += 1;
 					break;
-
+				//  "+ Increased Kukirin's Speed by 25%\n- Increased Kukirin's Slowdown Rate by 50%",
 				case "Devil's Engine":
+					_horizontalMultiplier *= 1.25f;
+					_brakingMultiplier *= 1.5f;
 					break;
-
 				case "Happy Carrot":
 					_hp += 1;
 					_hp -= 1;
 					break;
 
 				case "Blended Revenge":
+					DistanceTravelled = 15000f;
 					_hp -= 1;
 					break;
 			}

@@ -21,6 +21,10 @@ public partial class BlenderChaser : Node
 		if (_player == null) return;
 
 		BlenderDistanceTravelled = _player.DistanceTravelled - _startingDistanceBehind;
+		foreach (var buff in BuffCards.Instance.ActiveBuffs)
+		{
+			if (buff.BuffName == "Heartly Donut") _speed *= 1.25f;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
