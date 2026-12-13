@@ -63,3 +63,5 @@ script = ExtResource("1_tgmmg")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2049234972]
 libraries/ = SubResource("AnimationLibrary_qf083")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

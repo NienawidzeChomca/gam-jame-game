@@ -265,7 +265,7 @@ scale = Vector2(6.015625, 1)
 sprite_frames = SubResource("SpriteFrames_ts3gi")
 animation = &"biome2"
 
-[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_elementsParallax", "_currentElementsSprite", "_nextElementsSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
 z_index = -1
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
@@ -277,9 +277,6 @@ _nextSprite = NodePath("NextBackground")
 _roadParallax = NodePath("../RoadParallax")
 _currentRoadSprite = NodePath("../RoadParallax/CurrentBackground")
 _nextRoadSprite = NodePath("../RoadParallax/NextBackground")
-_elementsParallax = NodePath("../ElementsParallax")
-_currentElementsSprite = NodePath("../ElementsParallax/CurrentBackground")
-_nextElementsSprite = NodePath("../ElementsParallax/NextBackground")
 _bossFightBarSprite = NodePath("../UI/BossFightSprite")
 _blenderChaser = NodePath("../BlenderChaser")
 _blenderBar = NodePath("../UI/BlenderBar")

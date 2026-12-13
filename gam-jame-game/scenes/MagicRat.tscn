@@ -116,12 +116,6 @@ metadata/_edit_vertical_guides_ = [-116.0]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243730177]
 
-[node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
-z_index = -1
-offset_top = 125.0
-offset_right = 319.0
-offset_bottom = 180.0
-
 [node name="Rato" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1018881802 node_paths=PackedStringArray("_animPlayer", "_proceedBtn", "_cards")]
 z_index = -1
 scale = Vector2(2, 2)
@@ -141,22 +135,24 @@ offset_top = 123.0
 offset_right = 190.0
 offset_bottom = 178.0
 
-[node name="Karta1" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
+[node name="Karta1" parent="CanvasLayer" unique_id=2112401191 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 411.99997
 offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
+_desc = NodePath("../MagicRatText")
 
-[node name="Karta2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
+[node name="Karta2" parent="CanvasLayer" unique_id=1827465726 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 412.0
 offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
 _cardIndex = 1
+_desc = NodePath("../MagicRatText")
 
-[node name="Karta3" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
+[node name="Karta3" parent="CanvasLayer" unique_id=1601016626 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 412.0
@@ -164,6 +160,7 @@ offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
 stretch_mode = 4
 _cardIndex = 2
+_desc = NodePath("../MagicRatText")
 
 [node name="ProceedButton" type="Button" parent="CanvasLayer" unique_id=588322793]
 visible = false
@@ -172,6 +169,13 @@ offset_top = 296.0
 offset_right = 359.0
 offset_bottom = 327.0
 text = "Proceed"
+
+[node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
+z_index = -1
+offset_left = 158.0
+offset_top = 30.0
+offset_right = 477.0
+offset_bottom = 85.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131358879]
 libraries/ = SubResource("AnimationLibrary_j6x25")
