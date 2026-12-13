@@ -1,13 +1,56 @@
 [gd_scene format=3 uid="uid://emwetjvrns14"]
 
 [ext_resource type="Script" uid="uid://cj7vqvhl8v2xj" path="res://scripts/menu.gd" id="1_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://tiwstanvnpm0" path="res://assets/baner.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://ishc3ywnokqh" path="res://assets/mainmenu.png" id="2_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://cbruf48t0ieiu" path="res://assets/Buttons/play_normal.png" id="3_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://bpv12f0w2gxwj" path="res://assets/Buttons/button_normal.png" id="3_oa1go"]
+[ext_resource type="Texture2D" uid="uid://nwudu4h48qdj" path="res://assets/Buttons/play_pressed.png" id="4_hstxw"]
+[ext_resource type="Texture2D" uid="uid://bi43tasfj0b4t" path="res://assets/Buttons/button_pressed.png" id="4_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://c5ok70okfv0uy" path="res://assets/Buttons/play_hover.png" id="5_8egab"]
+[ext_resource type="Texture2D" uid="uid://b3ffut545rvo2" path="res://assets/Buttons/button_hover.png" id="5_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://byjsnmt6ej1wu" path="res://assets/Buttons/options_normal.png" id="6_gw5y6"]
+[ext_resource type="Texture2D" uid="uid://cmfp6b3y6813g" path="res://assets/Buttons/options_pressed.png" id="7_svtp6"]
+[ext_resource type="Texture2D" uid="uid://b4q8pq18k7yeq" path="res://assets/Buttons/options_hover.png" id="8_1dfpl"]
+[ext_resource type="Texture2D" uid="uid://dr2d6nhpe361f" path="res://assets/Buttons/credits_normal.png" id="12_qywvv"]
+[ext_resource type="Texture2D" uid="uid://c21apxyobhwki" path="res://assets/Buttons/credits_pressed.png" id="13_3wgol"]
+[ext_resource type="Texture2D" uid="uid://c7baqhjvu3gqk" path="res://assets/Buttons/credits_hover.png" id="14_1acrt"]
+[ext_resource type="Texture2D" uid="uid://hd5byx52xmo7" path="res://assets/Buttons/exit_normal.png" id="15_vr8o3"]
+[ext_resource type="Texture2D" uid="uid://fgo5afrroc8x" path="res://assets/Buttons/exit_pressed.png" id="16_1a85y"]
+[ext_resource type="Texture2D" uid="uid://0fajh3k37uki" path="res://assets/Buttons/exit_hover.png" id="17_hl5e0"]
 
-[node name="MainMenu" type="Node2D" unique_id=247442435]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
+atlas = ExtResource("2_rtw2f")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgwnu"]
+atlas = ExtResource("2_rtw2f")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4bsb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dd4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgwnu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1157074173]
 script = ExtResource("1_bqqt6")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=333040853]
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_q4bsb")
+
 [node name="Title" type="Label" parent="." unique_id=1627105990]
+visible = false
 offset_left = 640.0
 offset_top = -100.0
 offset_right = 1280.0
@@ -20,35 +63,45 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1629456393]
-offset_top = 300.0
-offset_right = 640.0
-offset_bottom = 779.9999
-rotation = -0.34906584
+offset_left = 350.0
+offset_right = 650.0
+offset_bottom = 360.0
 
 [node name="Buttons" type="VBoxContainer" parent="CenterContainer" unique_id=1094160973]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Play" type="Button" parent="CenterContainer/Buttons" unique_id=819866885]
+[node name="Play" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1175377753]
 layout_mode = 2
-text = "PLAY"
+texture_normal = ExtResource("3_a8gd2")
+texture_pressed = ExtResource("4_hstxw")
+texture_hover = ExtResource("5_8egab")
 
-[node name="Options" type="Button" parent="CenterContainer/Buttons" unique_id=1271871170]
+[node name="Options" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1026581603]
 layout_mode = 2
-text = "OPTIONS"
+texture_normal = ExtResource("6_gw5y6")
+texture_pressed = ExtResource("7_svtp6")
+texture_hover = ExtResource("8_1dfpl")
 
-[node name="Controls" type="Button" parent="CenterContainer/Buttons" unique_id=1138054661]
+[node name="Controls" type="TextureButton" parent="CenterContainer/Buttons" unique_id=210498694]
+visible = false
 layout_mode = 2
-text = "CONTROLS"
+texture_normal = ExtResource("3_oa1go")
+texture_pressed = ExtResource("4_tbmy8")
+texture_hover = ExtResource("5_jk1qb")
 
-[node name="Credits" type="Button" parent="CenterContainer/Buttons" unique_id=514657578]
+[node name="Credits" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1141082217]
 layout_mode = 2
-text = "CREDITS"
+texture_normal = ExtResource("12_qywvv")
+texture_pressed = ExtResource("13_3wgol")
+texture_hover = ExtResource("14_1acrt")
 
-[node name="Exit" type="Button" parent="CenterContainer/Buttons" unique_id=759266316]
+[node name="Exit" type="TextureButton" parent="CenterContainer/Buttons" unique_id=641336841]
 layout_mode = 2
-text = "EXIT"
+texture_normal = ExtResource("15_vr8o3")
+texture_pressed = ExtResource("16_1a85y")
+texture_hover = ExtResource("17_hl5e0")
 
 [node name="Settings" type="VBoxContainer" parent="CenterContainer" unique_id=1287889383]
 visible = false
@@ -128,11 +181,11 @@ layout_mode = 2
 text = "GO BACK"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1118709798]
+visible = false
 z_index = -4096
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-texture = ExtResource("2_wu84c")
 flip_v = true
 
 [node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=2063368321]
@@ -156,8 +209,6 @@ texture = ExtResource("3_8ln24")
 [connection signal="pressed" from="CenterContainer/Buttons/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="CenterContainer/Buttons/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CenterContainer/Buttons/Exit" to="." method="_on_exit_pressed"]
-[connection signal="toggled" from="CenterContainer/Settings/fullscreen" to="." method="_on_fullscreen_toggled"]
-[connection signal="value_changed" from="CenterContainer/Settings/volume" to="." method="_on_volume_value_changed"]
 [connection signal="pressed" from="CenterContainer/Settings/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CenterContainer/Controls/Back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CenterContainer/Credits/Back" to="." method="_on_back_pressed"]
