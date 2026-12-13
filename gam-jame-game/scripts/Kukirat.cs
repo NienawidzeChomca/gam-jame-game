@@ -15,13 +15,18 @@ public partial class Kukirat : CharacterBody2D
 	[Export] private CpuParticles2D particles { get; set; }
 
 	[Export] private GameOverScreen _gameOverScreen;
+
+	[Export] private AudioStreamPlayer _hitSound;
+
+	[Export] private AudioStreamPlayer _windSound;
+	[Export] private float _maxWindSpeed = 1500f;
 	
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
 
 	public float SpeedKmh => Math.Abs(BackgroundSpeed * 0.1f);
 	private int _hp = 3;
-
+	
 	
 	
 
@@ -59,6 +64,10 @@ public partial class Kukirat : CharacterBody2D
 		}
 		UpdateHearts();
 		particles.Emitting = false;
+
+
+		_windSound.VolumeDb = -80f;
+		_windSound.Play();
 	}
 
 
@@ -102,6 +111,15 @@ public partial class Kukirat : CharacterBody2D
 			particles.Emitting = true;
 		}
 		MoveAndSlide();
+
+		float speedRatio = Mathf.Clamp(BackgroundSpeed / _maxWindSpeed, 0f, 1f);
+
+		if (speedRatio <= 0.01f) _windSound.VolumeDb = -80f;
+		else
+		{
+			_windSound.VolumeDb = Mathf.LinearToDb(speedRatio);
+			_windSound.PitchScale = Mathf.Lerp(0.8f, 1.3f, speedRatio);
+		}
 	}
 
 	public void OnCrankCranked(float angularVelocity)
@@ -122,8 +140,10 @@ public partial class Kukirat : CharacterBody2D
 
 	public void OnObstaclesBodyEntered(Node2D body)
 	{
+		_hitSound.Play();
 		_hp = Mathf.Max(0, _hp - 1);
 		UpdateHearts();
+		
 
 		float newSpeed = BackgroundSpeed * 0.7f;
 		Tween tween = CreateTween();

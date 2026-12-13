@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://b0w5hnvrb74mi"]
 
 [ext_resource type="PackedScene" uid="uid://c6wxcbrxqw8ck" path="res://scenes/crank.tscn" id="1_nnsk1"]
+[ext_resource type="AudioStream" uid="uid://bpqgoivojk1xl" path="res://assets/hit_rock_sound.mp3" id="2_pm21f"]
 [ext_resource type="PackedScene" uid="uid://c5556exda8jn2" path="res://scenes/kukirat.tscn" id="2_rwgxs"]
+[ext_resource type="AudioStream" uid="uid://chydrjgiybb15" path="res://assets/wind_blowing.mp3" id="3_2lf6f"]
 [ext_resource type="Script" uid="uid://cqpnsac8c5amw" path="res://scripts/EndlessBackground.cs" id="3_71j4m"]
 [ext_resource type="Script" uid="uid://bsuryepvj3fi1" path="res://scripts/SpeedDisplay.cs" id="4_4mrxx"]
 [ext_resource type="Texture2D" uid="uid://cbgwvy446ole5" path="res://assets/kukirat.png" id="4_e3hyu"]
@@ -139,7 +141,7 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
-[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer", "_gameOverScreen") instance=ExtResource("2_rwgxs")]
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer", "_gameOverScreen", "_hitSound", "_windSound") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
 collision_mask = 2
@@ -148,6 +150,8 @@ _verticalSpeed = 250.0
 _slowingSpeed = 5.0
 _heartsContainer = NodePath("../UI/HeartsContainer")
 _gameOverScreen = NodePath("../UI/GameOverScreen")
+_hitSound = NodePath("HitWallSound")
+_windSound = NodePath("WindSound")
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1
@@ -162,6 +166,13 @@ limit_left = 16
 limit_top = 30
 limit_right = 320
 limit_bottom = 330
+
+[node name="HitWallSound" type="AudioStreamPlayer" parent="Kukirat" unique_id=1001829290]
+stream = ExtResource("2_pm21f")
+volume_db = 1.0
+
+[node name="WindSound" type="AudioStreamPlayer" parent="Kukirat" unique_id=1531020044]
+stream = ExtResource("3_2lf6f")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=610482977]
 
