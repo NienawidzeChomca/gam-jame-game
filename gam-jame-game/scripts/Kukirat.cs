@@ -20,6 +20,8 @@ public partial class Kukirat : CharacterBody2D
 	public float SpeedKmh => Math.Abs(BackgroundSpeed * 0.1f);
 	private int _hp = 3;
 
+	
+	
 
 	public override void _Ready()
 	{
@@ -96,6 +98,11 @@ public partial class Kukirat : CharacterBody2D
 	{
 		_hp = Mathf.Max(0, _hp - 1);
 		UpdateHearts();
+
+		float newSpeed = BackgroundSpeed * 0.7f;
+		Tween tween = CreateTween();
+		tween.SetEase(Tween.EaseType.Out);
+		tween.TweenProperty(this, nameof(BackgroundSpeed), newSpeed, 0.5f);
 
 		if (_hp <= 0)
 		{
