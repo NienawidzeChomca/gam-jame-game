@@ -31,6 +31,27 @@ public partial class Kukirat : CharacterBody2D
 			GD.PushWarning("No crank assigned to Kukirat :(");
 
 		_hp = 3;
+		foreach (var buff in BuffCards.Instance.ActiveBuffs)
+		{
+			switch (buff.BuffName)
+			{
+				case "Heartly Donut":
+					_hp += 1;
+					break;
+
+				case "Devil's Engine":
+					break;
+
+				case "Happy Carrot":
+					_hp += 1;
+					_hp -= 1;
+					break;
+
+				case "Blended Revenge":
+					_hp -= 1;
+					break;
+			}
+		}
 		UpdateHearts();
 		particles.Emitting = false;
 	}
