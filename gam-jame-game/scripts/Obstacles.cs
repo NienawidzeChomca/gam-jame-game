@@ -8,7 +8,7 @@ public partial class Obstacles : Node2D
 
   private const float WALLSPACING = 400.0f;
   private const ushort MAXWALLSINFRAME = 5;
-  private const short LEFTCLIP = -128;
+  private const short LEFTCLIP = -256;
   private const short RIGHTCLIP = 615;
 
   private PackedScene mWallScene = GD.Load<PackedScene>("res://scenes/wall.tscn");
