@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dkk7e71ge1pgm" path="res://assets/Magik.png" id="1_6ju5y"]
 [ext_resource type="Script" uid="uid://dlwba6wh25akh" path="res://scripts/MagicRat.cs" id="2_g6i08"]
 [ext_resource type="PackedScene" uid="uid://dafqhuhrpoaoa" path="res://scenes/Card.tscn" id="3_lkb1j"]
+[ext_resource type="AudioStream" uid="uid://cot2nb55slrqj" path="res://assets/sfx/powinienemzaczactytulowacmojepiosenki.ogg" id="4_lgccy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6i08"]
 atlas = ExtResource("1_6ju5y")
@@ -135,24 +136,22 @@ offset_top = 123.0
 offset_right = 190.0
 offset_bottom = 178.0
 
-[node name="Karta1" parent="CanvasLayer" unique_id=2112401191 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
+[node name="Karta1" parent="CanvasLayer" unique_id=2112401191 instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 411.99997
 offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
-_desc = NodePath("../MagicRatText")
 
-[node name="Karta2" parent="CanvasLayer" unique_id=1827465726 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
+[node name="Karta2" parent="CanvasLayer" unique_id=1827465726 instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 412.0
 offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
 _cardIndex = 1
-_desc = NodePath("../MagicRatText")
 
-[node name="Karta3" parent="CanvasLayer" unique_id=1601016626 node_paths=PackedStringArray("_desc") instance=ExtResource("3_lkb1j")]
+[node name="Karta3" parent="CanvasLayer" unique_id=1601016626 instance=ExtResource("3_lkb1j")]
 offset_left = 300.0
 offset_top = 420.0
 offset_right = 412.0
@@ -160,7 +159,6 @@ offset_bottom = 588.0
 pivot_offset = Vector2(56, 84)
 stretch_mode = 4
 _cardIndex = 2
-_desc = NodePath("../MagicRatText")
 
 [node name="ProceedButton" type="Button" parent="CanvasLayer" unique_id=588322793]
 visible = false
@@ -179,6 +177,10 @@ offset_bottom = 85.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131358879]
 libraries/ = SubResource("AnimationLibrary_j6x25")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1483034596]
+stream = ExtResource("4_lgccy")
+autoplay = true
 
 [connection signal="gui_input" from="CanvasLayer/Rato/Control" to="CanvasLayer/Rato" method="_on_control_gui_input"]
 [connection signal="pressed" from="CanvasLayer/ProceedButton" to="CanvasLayer/Rato" method="ProceedPressed"]

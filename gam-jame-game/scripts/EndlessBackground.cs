@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Reflection.Metadata;
 
 public partial class EndlessBackground : Parallax2D
 {
@@ -36,6 +37,13 @@ public partial class EndlessBackground : Parallax2D
 	[Export] private BlenderChaser _blenderChaser;
 	[Export] private BlenderBar _blenderBar;
 
+	[ExportGroup("Audiophiles")] 
+
+	[Export] private AudioStream biome1Stream { get; set; }
+	[Export] private AudioStream biome2Stream { get; set; }
+	[Export] private AudioStream biome3Stream { get; set; }
+	[Export] private AudioStreamPlayer music { get; set; }
+
 	public float BiomeProgressPercent = 0f;
 
 	private int _currentBiomeIndex = 1;
@@ -54,11 +62,44 @@ public partial class EndlessBackground : Parallax2D
 
 		_nextSprite.Modulate = new Color(1, 1, 1, 0);
 		_nextElementsSprite.Modulate = new Color(1, 1, 1, 0);
+
+		if (biome1Stream != null)
+		{
+			music.Stream = biome1Stream;
+		}
+		music.Play();
 	}
 	
 	public override void _Process(double delta)
 	{
 		if (_player == null) return;
+
+		switch (_currentBiomeIndex)
+		{
+			case 1:
+				if (music.Stream != biome1Stream || !music.Playing)
+				{
+					music.Stream = biome1Stream;
+					music.Play();
+				}
+				break;
+
+			case 2:
+				if (music.Stream != biome2Stream || !music.Playing)
+				{
+					music.Stream = biome2Stream;
+					music.Play();
+				}
+				break;
+
+			case 3:
+				if (music.Stream != biome3Stream || !music.Playing)
+				{
+					music.Stream = biome3Stream;
+					music.Play();
+				}
+				break;
+		}
 
 		if (_player.BackgroundSpeed > 0f)
 		{
@@ -100,7 +141,6 @@ public partial class EndlessBackground : Parallax2D
 		// picks next biome and loops back to 1 at the end
 		int targetBiome = _currentBiomeIndex + 1;
 		string targetAnimation = targetBiome == 2 ? _biome2Anim : _biome3Anim;
-		GD.Print($"Transition to {targetAnimation}, elements has anim: {_nextElementsSprite.SpriteFrames.HasAnimation(targetAnimation)}");
 
 		Tween tween = CreateTween();
 		tween.SetParallel(true);

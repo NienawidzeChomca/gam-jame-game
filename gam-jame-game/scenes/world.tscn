@@ -20,6 +20,9 @@
 [ext_resource type="SpriteFrames" uid="uid://d1jvcky84684y" path="res://background_frames.tres" id="11_o8fc1"]
 [ext_resource type="Texture2D" uid="uid://r40hf3arikjb" path="res://assets/elements_2_ss.png" id="12_pm21f"]
 [ext_resource type="SpriteFrames" uid="uid://dmo3wj7bren52" path="res://road_frames.tres" id="12_xo05s"]
+[ext_resource type="AudioStream" uid="uid://dnwsumik8oqb1" path="res://assets/sfx/biome1.ogg" id="14_2lf6f"]
+[ext_resource type="AudioStream" uid="uid://cxv6x6etcqerd" path="res://assets/sfx/biome2.ogg" id="15_7iits"]
+[ext_resource type="AudioStream" uid="uid://bsklyeflyk5tg" path="res://assets/sfx/biome3.ogg" id="16_oo54l"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
 
@@ -328,7 +331,7 @@ scale = Vector2(6.015625, 1)
 sprite_frames = SubResource("SpriteFrames_ts3gi")
 animation = &"biome2"
 
-[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_elementsParallax", "_currentElementsSprite", "_nextElementsSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar")]
+[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1980558321 node_paths=PackedStringArray("_player", "_currentSprite", "_nextSprite", "_roadParallax", "_currentRoadSprite", "_nextRoadSprite", "_elementsParallax", "_currentElementsSprite", "_nextElementsSprite", "_bossFightBarSprite", "_blenderChaser", "_blenderBar", "music")]
 z_index = -1
 repeat_size = Vector2(1000, 0)
 repeat_times = 2
@@ -346,6 +349,10 @@ _nextElementsSprite = NodePath("../ElementsParallax/NextBackground")
 _bossFightBarSprite = NodePath("../UI/BossFightSprite")
 _blenderChaser = NodePath("../BlenderChaser")
 _blenderBar = NodePath("../UI/BlenderBar")
+biome1Stream = ExtResource("14_2lf6f")
+biome2Stream = ExtResource("15_7iits")
+biome3Stream = ExtResource("16_oo54l")
+music = NodePath("../AudioStreamPlayer")
 
 [node name="CurrentBackground" type="AnimatedSprite2D" parent="BackgroundParallax" unique_id=248005310]
 position = Vector2(-180, 0)
@@ -413,3 +420,6 @@ _gameOverScreen = NodePath("../UI/GameOverScreen")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1204865030]
 position = Vector2(610, 315)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=102014958]
+volume_db = -5.0
