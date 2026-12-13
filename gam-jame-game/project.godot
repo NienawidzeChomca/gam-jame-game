@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="gam-jame-game"
-run/main_scene="uid://b0w5hnvrb74mi"
+run/main_scene="uid://emwetjvrns14"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 BuffCards="*uid://b6d04swb823pr"
+SceneManager="*uid://dmsuaq4ynwdcg"
 
 [display]
 

@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://b3btx5bolm40g"]
 
-[ext_resource type="PackedScene" uid="uid://b0w5hnvrb74mi" path="res://scenes/world.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://dmsuaq4ynwdcg" path="res://scripts/Scenemanager.cs" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b28q85ikh7y4b" path="res://scenes/MagicRat.tscn" id="3_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=75142226]
-script = ExtResource("1_sugp2")
-
-[node name="world" parent="." unique_id=18828012 instance=ExtResource("1_o5qli")]
 
 [node name="RatShop" parent="." unique_id=1245838194 instance=ExtResource("3_jyhfs")]
