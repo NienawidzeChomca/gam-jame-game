@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_dss4m"]
 [ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
-[ext_resource type="Texture2D" uid="uid://cf4xiv7b1fyql" path="res://assets/sky_ss.png" id="11_o8fc1"]
-[ext_resource type="Texture2D" uid="uid://b8xrwobrja68l" path="res://assets/floor_ss.png" id="12_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://cf4xiv7b1fyql" path="res://assets/sky_0_ss.png" id="11_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://b8xrwobrja68l" path="res://assets/floor_0_ss.png" id="12_o8fc1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
 
@@ -84,14 +84,13 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
-[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer") instance=ExtResource("2_rwgxs")]
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
 collision_mask = 2
 _crank = NodePath("../UI/Crank")
 _verticalSpeed = 250.0
 _slowingSpeed = 5.0
-_heartsContainer = NodePath("../UI/HeartsContainer")
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1

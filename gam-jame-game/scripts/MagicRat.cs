@@ -49,6 +49,7 @@ public partial class MagicRat : AnimatedSprite2D
 	public void ProceedPressed()
 	{
 		// Changing scene: TBA
+		GetNode<SceneManager>("/root/SceneManager").ChangeSceneToWorld();
 	}
 
 }
