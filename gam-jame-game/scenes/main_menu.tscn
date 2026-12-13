@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://hd5byx52xmo7" path="res://assets/Buttons/exit_normal.png" id="15_vr8o3"]
 [ext_resource type="Texture2D" uid="uid://fgo5afrroc8x" path="res://assets/Buttons/exit_pressed.png" id="16_1a85y"]
 [ext_resource type="Texture2D" uid="uid://0fajh3k37uki" path="res://assets/Buttons/exit_hover.png" id="17_hl5e0"]
+[ext_resource type="Script" uid="uid://bkgmb0402nk03" path="res://scenes/Volume.cs" id="18_8egab"]
+[ext_resource type="Script" uid="uid://crcamdv1xwwcw" path="res://scenes/Fullscreen.cs" id="18_gw5y6"]
 [ext_resource type="AudioStream" uid="uid://cgih100mueuk7" path="res://assets/sfx/dzemik.ogg" id="19_hstxw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
@@ -123,6 +125,7 @@ horizontal_alignment = 1
 [node name="fullscreen" type="CheckBox" parent="CenterContainer/Settings" unique_id=751739590]
 layout_mode = 2
 text = "FULLSCREEN"
+script = ExtResource("18_gw5y6")
 
 [node name="volume" type="HSlider" parent="CenterContainer/Settings" unique_id=364594400]
 custom_minimum_size = Vector2(80, 60)
@@ -130,6 +133,7 @@ layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
+script = ExtResource("18_8egab")
 
 [node name="Label" type="Label" parent="CenterContainer/Settings/volume" unique_id=976956490]
 layout_mode = 0

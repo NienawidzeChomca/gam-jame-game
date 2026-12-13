@@ -173,10 +173,14 @@ text = "Proceed"
 
 [node name="MagicRatText" type="Label" parent="CanvasLayer" unique_id=1531374560]
 z_index = -1
-offset_left = 158.0
-offset_top = 30.0
-offset_right = 477.0
-offset_bottom = 85.0
+offset_left = 54.0
+offset_top = 21.0
+offset_right = 600.0
+offset_bottom = 82.0
+text = "Click the magic ball to reveal your destiny.
+Be careful. Once you pick a card, you cannot undo it."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131358879]
 libraries/ = SubResource("AnimationLibrary_j6x25")

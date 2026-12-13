@@ -4,6 +4,7 @@ using Godot;
 public partial class GameOverScreen : ColorRect
 {
     [Export] private Button _restartBtn;
+    [Export] private AudioStreamPlayer _blendSound;
     public override void _Ready()
     {
         Visible = false;
@@ -27,6 +28,7 @@ public partial class GameOverScreen : ColorRect
         tween.SetEase(Tween.EaseType.OutIn);
         
         SpawnEvilRedRectanglesOfDoom();
+        _blendSound.Play();
     }
 
     public void SpawnEvilRedRectanglesOfDoom()

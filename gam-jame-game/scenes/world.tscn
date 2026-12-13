@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b0w5hnvrb74mi"]
 
+[ext_resource type="AudioStream" uid="uid://cspynh1uttmag" path="res://assets/blender_sound.mp3" id="1_ctatt"]
 [ext_resource type="PackedScene" uid="uid://c6wxcbrxqw8ck" path="res://scenes/crank.tscn" id="1_nnsk1"]
 [ext_resource type="AudioStream" uid="uid://bpqgoivojk1xl" path="res://assets/hit_rock_sound.mp3" id="2_pm21f"]
 [ext_resource type="PackedScene" uid="uid://c5556exda8jn2" path="res://scenes/kukirat.tscn" id="2_rwgxs"]
@@ -144,6 +145,10 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
+[node name="BlenderSound" type="AudioStreamPlayer" parent="." unique_id=202165012]
+process_mode = 3
+stream = ExtResource("1_ctatt")
+
 [node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer", "_gameOverScreen", "_hitSound", "_windSound") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
@@ -260,7 +265,7 @@ position = Vector2(512, 340.00003)
 scale = Vector2(0.22265635, 0.22265635)
 texture = ExtResource("8_xo05s")
 
-[node name="GameOverScreen" type="ColorRect" parent="UI" unique_id=1735872224 node_paths=PackedStringArray("_restartBtn")]
+[node name="GameOverScreen" type="ColorRect" parent="UI" unique_id=1735872224 node_paths=PackedStringArray("_restartBtn", "_blendSound")]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 z_index = 5
@@ -271,6 +276,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("10_lakw3")
 _restartBtn = NodePath("PanelContainer/MarginContainer/VBoxContainer/RestartButton")
+_blendSound = NodePath("../../BlenderSound")
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/GameOverScreen" unique_id=802165257]
 self_modulate = Color(1, 1, 1, 0.8)
