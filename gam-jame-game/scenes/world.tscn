@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
 [ext_resource type="Texture2D" uid="uid://bqr3cfr5b8b8j" path="res://assets/elements_0_ss.png" id="10_7t5mc"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
+[ext_resource type="Script" uid="uid://bm6ormpoqwllh" path="res://scripts/GameOverScreen.cs" id="10_lakw3"]
 [ext_resource type="Texture2D" uid="uid://0m3aa812k11y" path="res://assets/elements_1_ss.png" id="11_lakw3"]
 [ext_resource type="SpriteFrames" uid="uid://d1jvcky84684y" path="res://background_frames.tres" id="11_o8fc1"]
 [ext_resource type="Texture2D" uid="uid://r40hf3arikjb" path="res://assets/elements_2_ss.png" id="12_pm21f"]
@@ -138,7 +139,7 @@ size = Vector2(27, 334.5)
 [node name="world" type="Node2D" unique_id=18828012]
 metadata/_edit_vertical_guides_ = [173.0]
 
-[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer") instance=ExtResource("2_rwgxs")]
+[node name="Kukirat" parent="." unique_id=1362745688 node_paths=PackedStringArray("_crank", "_heartsContainer", "_gameOverScreen") instance=ExtResource("2_rwgxs")]
 texture_filter = 1
 position = Vector2(171, 194)
 collision_mask = 2
@@ -146,6 +147,7 @@ _crank = NodePath("../UI/Crank")
 _verticalSpeed = 250.0
 _slowingSpeed = 5.0
 _heartsContainer = NodePath("../UI/HeartsContainer")
+_gameOverScreen = NodePath("../UI/GameOverScreen")
 
 [node name="ReferenceRect" type="ReferenceRect" parent="Kukirat" unique_id=1227549664]
 z_index = -1
@@ -243,6 +245,56 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(512, 340.00003)
 scale = Vector2(0.22265635, 0.22265635)
 texture = ExtResource("8_xo05s")
+
+[node name="GameOverScreen" type="ColorRect" parent="UI" unique_id=1735872224 node_paths=PackedStringArray("_restartBtn")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_lakw3")
+_restartBtn = NodePath("PanelContainer/MarginContainer/VBoxContainer/RestartButton")
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/GameOverScreen" unique_id=802165257]
+self_modulate = Color(1, 1, 1, 0.8)
+z_index = 6
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -14.5
+offset_right = 43.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/GameOverScreen/PanelContainer" unique_id=365148316]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverScreen/PanelContainer/MarginContainer" unique_id=441624505]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="UI/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer" unique_id=1740835044]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="UI/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer" unique_id=2018725744]
+process_mode = 3
+z_index = 5
+layout_mode = 2
+text = "Restart"
 
 [node name="ElementsParallax" type="Parallax2D" parent="." unique_id=1357125991]
 z_index = 2
@@ -342,10 +394,11 @@ shape = SubResource("RectangleShape2D_d0u6y")
 [node name="Obstacles" type="Node2D" parent="." unique_id=1081826509]
 script = ExtResource("6_qfnet")
 
-[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player", "_background")]
+[node name="BlenderChaser" type="Node" parent="." unique_id=562894045 node_paths=PackedStringArray("_player", "_background", "_gameOverScreen")]
 script = ExtResource("10_e3hyu")
 _player = NodePath("../Kukirat")
 _background = NodePath("../BackgroundParallax")
+_gameOverScreen = NodePath("../UI/GameOverScreen")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1204865030]
 position = Vector2(610, 315)

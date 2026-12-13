@@ -10,8 +10,10 @@ public partial class BlenderChaser : Node
 	
 
 	[Export] private float _speed = 500.0f;
-	[Export] private float _startingDistanceBehind = 1000.0f;
+	[Export] private float _startingDistanceBehind = 5000.0f;
 	[Export] private float _maxTrackingDistance = 2000.0f;
+
+	[Export] private GameOverScreen _gameOverScreen;
 
 	public float BlenderDistanceTravelled;
 	public bool HasCaughtPlayer;
@@ -40,6 +42,7 @@ public partial class BlenderChaser : Node
 			BlenderDistanceTravelled = _player.DistanceTravelled;
 			HasCaughtPlayer = true;
 			GD.Print("Blender caught ze rat Lol");
+			_gameOverScreen.ShowGameOver();
 		}
 		else
 		{

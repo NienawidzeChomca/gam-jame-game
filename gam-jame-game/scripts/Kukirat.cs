@@ -13,6 +13,8 @@ public partial class Kukirat : CharacterBody2D
 	[Export] private HBoxContainer _heartsContainer;
 	[Export] private AnimatedSprite2D sprite { get; set; }
 	[Export] private CpuParticles2D particles { get; set; }
+
+	[Export] private GameOverScreen _gameOverScreen;
 	
 	public float BackgroundSpeed = 0f;
 	public float DistanceTravelled = 0f; // WAŻNE : OVERFLOW PRZY DLUZSZYCH GRACH !!!!!!!! - DK
@@ -153,6 +155,6 @@ public partial class Kukirat : CharacterBody2D
 
 	private void Restart()
 	{
-		
+		_gameOverScreen.ShowGameOver();
 	}
 }
