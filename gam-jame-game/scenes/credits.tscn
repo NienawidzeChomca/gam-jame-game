@@ -134,7 +134,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
 theme_override_font_sizes/font_size = 20
 text = "irt3n
-mcodnaldscook
+mcdonaldscook
 Knajpa"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -338,6 +338,48 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 50
 theme_override_styles/separator = SubResource("StyleBoxEmpty_cnydr")
+
+[node name="MrKorewo" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1574829403]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/MrKorewo" unique_id=1737430465]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Honorable Mention"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/MrKorewo" unique_id=2146754301]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mr. Krzysztof Korewo (for teaching us 
+C# and organizing 
+pilgrimage to Bright Mountain)"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Ending" type="VBoxContainer" parent="Control/ScrollContainer/CreditsBox" unique_id=1527600310]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/ScrollContainer/CreditsBox/Ending" unique_id=1683851819]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentOther" type="Label" parent="Control/ScrollContainer/CreditsBox/Ending" unique_id=277770560]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7137255, 0.7490196, 0.7372549, 1)
+theme_override_font_sizes/font_size = 20
+text = "of the credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="Control" unique_id=1977664334]
 volume_db = -4.0
