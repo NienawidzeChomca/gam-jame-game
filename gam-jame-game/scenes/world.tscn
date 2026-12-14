@@ -13,12 +13,12 @@
 [ext_resource type="Script" uid="uid://b4c3dpjvcr2f7" path="res://scripts/Obstacles.cs" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://d25yy02kd2ljn" path="res://scripts/DistanceBar.cs" id="7_i7141"]
 [ext_resource type="Texture2D" uid="uid://cessv3i8kelg3" path="res://assets/sercewspanialekochanemilosc.png" id="8_dss4m"]
-[ext_resource type="Texture2D" uid="uid://dofbk8s43d4rr" path="res://icon-inverted-evil.svg" id="8_xo05s"]
 [ext_resource type="Texture2D" uid="uid://bqr3cfr5b8b8j" path="res://assets/elements_0_ss.png" id="10_7t5mc"]
 [ext_resource type="Script" uid="uid://dpwwwwtoi2fj6" path="res://scripts/BlenderChaser.cs" id="10_e3hyu"]
 [ext_resource type="Script" uid="uid://bm6ormpoqwllh" path="res://scripts/GameOverScreen.cs" id="10_lakw3"]
 [ext_resource type="Texture2D" uid="uid://0m3aa812k11y" path="res://assets/elements_1_ss.png" id="11_lakw3"]
 [ext_resource type="SpriteFrames" uid="uid://d1jvcky84684y" path="res://background_frames.tres" id="11_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://cl0nn1q0lxak" path="res://assets/finish-line.png" id="12_ctatt"]
 [ext_resource type="Texture2D" uid="uid://r40hf3arikjb" path="res://assets/elements_2_ss.png" id="12_pm21f"]
 [ext_resource type="SpriteFrames" uid="uid://dmo3wj7bren52" path="res://road_frames.tres" id="12_xo05s"]
 [ext_resource type="AudioStream" uid="uid://dnwsumik8oqb1" path="res://assets/sfx/biome1.ogg" id="14_2lf6f"]
@@ -261,9 +261,8 @@ stretch_mode = 4
 
 [node name="BossFightSprite" type="Sprite2D" parent="UI" unique_id=740805229]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(512, 340.00003)
-scale = Vector2(0.22265635, 0.22265635)
-texture = ExtResource("8_xo05s")
+position = Vector2(512.5, 342)
+texture = ExtResource("12_ctatt")
 
 [node name="GameOverScreen" type="ColorRect" parent="UI" unique_id=1735872224 node_paths=PackedStringArray("_restartBtn", "_blendSound")]
 visible = false
