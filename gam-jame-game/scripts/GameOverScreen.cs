@@ -12,7 +12,7 @@ public partial class GameOverScreen : ColorRect
         {
             GD.Print("restart pressed");
             GetTree().Paused = false;
-            GetTree().ReloadCurrentScene();
+            GetNode<SceneManager>("/root/SceneManager").ChangeSceneToShop();
         };
     }
 

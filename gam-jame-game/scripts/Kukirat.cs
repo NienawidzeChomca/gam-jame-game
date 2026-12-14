@@ -57,7 +57,7 @@ public partial class Kukirat : CharacterBody2D
 					break;
 
 				case "Blended Revenge":
-					DistanceTravelled = 15000f;
+					DistanceTravelled = 7500f;
 					_hp -= 1;
 					break;
 			}

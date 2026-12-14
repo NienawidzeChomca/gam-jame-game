@@ -34,7 +34,7 @@ public partial class BuffCards : Node
 			},
 			new Buff{
 				BuffName = "Blended Revenge",
-				DialogueText = "+ Skip First Biome\n- One Less Life",
+				DialogueText = "+ Skip Half of the First Biome\n- One Less Life",
 				Icon = GD.Load<Texture2D>("res://assets/4.png")
 			}
 		];

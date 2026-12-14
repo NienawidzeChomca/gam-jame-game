@@ -6,7 +6,7 @@ public partial class Obstacles : Node2D
 {
 	private Kukirat mKukirat;
 
-  private const float WALLSPACING = 400.0f;
+  private const float WALLSPACING = 500.0f;
   private const ushort MAXWALLSINFRAME = 5;
   private const short LEFTCLIP = -256;
   private const short RIGHTCLIP = 615;
@@ -65,13 +65,23 @@ public partial class Obstacles : Node2D
 
 	private void spawnWallWave()
 	{
-		if (GD.RandRange(0, 2) == 0)
-		{
-			spawnWall(new Vector2(RIGHTCLIP, ranks[0]));
-			spawnWall(new Vector2(RIGHTCLIP, ranks[2]));
+		switch (GD.RandRange(0, 3)){
+			case 0:
+				spawnWall(new Vector2(RIGHTCLIP, ranks[0]));
+				spawnWall(new Vector2(RIGHTCLIP, ranks[2]));
+				break;
+				
+			case 1:
+				spawnWall(new Vector2(RIGHTCLIP, ranks[1]));
+				break;
+			
+			case 2:
+				spawnWall(new Vector2(RIGHTCLIP, ranks[0]));
+				break;
+			case 3:
+				spawnWall(new Vector2(RIGHTCLIP, ranks[2]));
+				break;
 		}
-		else
-			spawnWall(new Vector2(RIGHTCLIP, ranks[1]));
 	}
 
 	private void popWall()
