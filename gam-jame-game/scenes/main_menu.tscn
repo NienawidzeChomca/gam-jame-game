@@ -70,12 +70,14 @@ theme_override_constants/separation = 10
 
 [node name="Play" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1175377753]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_a8gd2")
 texture_pressed = ExtResource("4_hstxw")
 texture_hover = ExtResource("5_8egab")
 
 [node name="Options" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1026581603]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_gw5y6")
 texture_pressed = ExtResource("7_svtp6")
 texture_hover = ExtResource("8_1dfpl")
@@ -89,12 +91,14 @@ texture_hover = ExtResource("5_jk1qb")
 
 [node name="Credits" type="TextureButton" parent="CenterContainer/Buttons" unique_id=1141082217]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("12_qywvv")
 texture_pressed = ExtResource("13_3wgol")
 texture_hover = ExtResource("14_1acrt")
 
 [node name="Exit" type="TextureButton" parent="CenterContainer/Buttons" unique_id=641336841]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("15_vr8o3")
 texture_pressed = ExtResource("16_1a85y")
 texture_hover = ExtResource("17_hl5e0")

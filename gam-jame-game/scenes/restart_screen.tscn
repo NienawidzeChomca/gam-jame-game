@@ -51,6 +51,7 @@ text = "YOU WIN!"
 
 [node name="TextureButton" type="TextureButton" parent="Control/VBoxContainer" unique_id=1208783539]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("2_fiked")
 texture_pressed = ExtResource("3_m8xo7")
 texture_hover = ExtResource("4_r8rly")

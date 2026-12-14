@@ -313,6 +313,7 @@ text = "GAME OVER"
 process_mode = 3
 z_index = 5
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Restart"
 
 [node name="ElementsParallax" type="Parallax2D" parent="." unique_id=1357125991]
