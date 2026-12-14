@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 BuffCards="*uid://b6d04swb823pr"
 SceneManager="*uid://dmsuaq4ynwdcg"
+Cursor="*uid://btwg0b5vj5acr"
 
 [display]
 
