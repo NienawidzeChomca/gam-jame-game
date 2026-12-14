@@ -221,7 +221,6 @@ public partial class EndlessBackground : Parallax2D
 }
 	public float GetBiomeProgressPercent(float distanceTravelled)
 	{
-		if (_currentBiomeIndex >= 3) return 0f; 
 		float distanceInCurrentBiome = distanceTravelled - _previousThreshold;
 		return Mathf.Clamp((distanceInCurrentBiome / _distancePerBiome) * 100f, 0f, 100f);
 	}
